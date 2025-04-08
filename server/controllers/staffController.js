@@ -1,0 +1,140 @@
+import {User} from '../models/staff.js';
+import bcrypt from 'bcryptjs'
+import dotenv from 'dotenv'
+import jwt from 'jsonwebtoken';
+import nodemailer from 'nodemailer';
+import { validationResult } from 'express-validator';
+
+const transporter = nodemailer.createTransport({
+    service:'Gmail',
+    auth:{user:process.env.AUTH_USER,pass:process.env.AUTH_PASS}
+});
+
+dotenv.config();
+
+export const login =async(req,res,next)=>{
+    console.log(req.body);
+    const { email, password } = req.body;
+    
+    try {
+        const user = await User.findByEmail(email);
+        if (!user) {
+            return res.status(401).json({ message: 'Invalid email' });
+        }
+        
+        if(!await bcrypt.compare(password,user.password)){
+            return res.status(401).json({message:"Wrong Password"});
+        }
+        
+        const token = jwt.sign({ id: user.id }, process.env.JWT_SECRET, { expiresIn: '1h' });
+        
+        res.cookie('authenticate', token, {
+            maxAge: 900000000, 
+            httpOnly: true, 
+            secure: false, 
+            sameSite: 'Strict'
+        });
+        res.json({user:user});
+        
+    } catch (error) {
+        res.status(500).json({ message: error.message });
+    }
+}
+
+
+export function logout(req,res){
+    res.ClearCookie('authenticate')
+}
+
+
+export async function forgot_password(req,res){
+    const {email} = req.body;
+    const user = await User.findByEmail(email);
+    if(!user){
+        return res.json({message:"Email not Found"});
+    } 
+    const userToken = jwt.sign({id:user.id},process.env.JWT_SECRET,{expiresIn:'1h'});
+    User.resetpassUser(userToken,user.id);
+    const resetLink = `http://localhost:${process.env.PORT}/password_reset?authenticate=${userToken}`;
+    try{
+        await transporter.sendMail({
+            from:process.env.AUTH_USER,
+            to:email,
+            subject:"Password Reset",
+            html:`<p style="display:flex;">click<a href="${resetLink}" style="text-decoration:none;display:flex;width:max-content;padding:8px 13px;border-radius:6px;background-color:orange;">Here</a> to reset your password</p>`
+        });
+       res.json({message:"reset link sent Successfully"}); 
+    }
+    catch(err){
+        res.json({message:"Server Error"});
+    }
+    
+}
+
+export async function password_reset(req,res){
+    const {token, password, confirm_password}=req.body;
+    if(!password || !confirm_password){
+        return  res.json({message:"fill all the fields "})
+    }
+    if(password!==confirm_password){
+        return res.json({message:" password not match"});
+    }
+
+   const userId= jwt.verify(token,process.env.JWT_SECRET); 
+   const user = await User.findById(userId.id);
+   console.log(user)
+
+    if(!user){
+        return res.json({messsage:"Server Error ....please Contact Us"});
+    }
+    if(user.password_reset !== token){
+        return res.json({message:"Server Error 2....please contact us"})
+    } 
+const hashsalt = await bcrypt.genSalt(10);
+const hasedpassword = await bcrypt.hash(password,hashsalt); 
+User.updatePass(hasedpassword,userId.id);
+User.resetpassUser('',userId.id);
+res.json({message:"Done working..."});
+}
+
+export const changePass= async(req,res)=>{
+    const {oldpassword, newpassword, confirm_password}=req.body;
+    if(!oldpassword || !newpassword || !confirm_password){
+        return res.json({message:'please fill all fields'});
+    }
+
+    if(newpassword !== confirm_password){
+        return res.json({message:'Passwords mismatch'});
+    }
+
+       const hashsalt = await bcrypt.genSalt(10);
+       const hasedpassword = await bcrypt.hash(newpassword,hashsalt); 
+       User.updatePass(hasedpassword,req.user);
+       res.staus(200).json({message:"successfully changed"});
+}
+
+
+export const registerUser = async (req,res)=>{
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) {
+        return res.status(400).json({ errors: errors.array() });
+    }
+    const {fname, lname, sname, phone, address, password, email, is_academic, dept_id} =req.body;
+    const hashsalt = await bcrypt.genSalt(10);
+    const hasedpassword = await bcrypt.hash(password,hashsalt);
+    await User.createUser(
+        fname, sname, lname, email, hasedpassword, phone, address, is_academic, dept_id
+    ) ;
+res.json("finished successfully");
+}
+
+
+export const dashboared=async(req,res)=>{
+ res.json(req.user)
+
+}
+
+// const hashsalt = await bcrypt.genSalt(10);
+// const hasedpassword = await bcrypt.hash(password,hashsalt); 
+// console.log(hasedpassword);
+// console.log(user);

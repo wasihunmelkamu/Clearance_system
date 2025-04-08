@@ -1,0 +1,25 @@
+import express from 'express';
+import dotenv from 'dotenv';
+import staffRoute from './routes/staffRoutes.js';
+import cookieParser from 'cookie-parser';
+import {authAdmin, authStaff} from './middlewares/authenticate.js';
+import adminRoute from './routes/adminRoute.js';
+import { authorize } from './middlewares/authorize.js';
+import recordRoute from './routes/recordRoute.js';
+import statusRoute from './routes/statusRoute.js';
+
+dotenv.config();
+const app = express();
+app.use(express.json());
+app.use(cookieParser());
+app.use('/record',[authAdmin,authorize(['office'])],recordRoute);
+app.use('/status/admin',[authStaff,authorize(['HR'])],statusRoute);
+app.use('/status',authStaff,statusRoute);
+app.use('/admin/vice',[authAdmin,authorize(['Vice']),adminRoute]);
+app.use('/admin',adminRoute);
+app.use('/staff',authStaff,staffRoute);
+app.use('/',staffRoute);
+const port = process.env.PORT || 3000;
+
+app.listen(port,()=>{console.log(`connected successfully...on port ${port}`)})
+

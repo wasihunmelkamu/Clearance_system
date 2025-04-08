@@ -1,0 +1,56 @@
+import { pool } from "../utils/db.js"; // Ensure the path is correct
+
+export const User = {
+    findByEmail: async (email) => {
+        
+        try{
+            const res = await pool.query('SELECT * FROM staff WHERE email = $1', [email]);
+            return res.rows[0];
+        }
+        catch(err){
+            console.log("error inserting user...");
+        }
+    },
+    findById: async (id) => {
+        
+        try{
+            const res = await pool.query('SELECT * FROM staff WHERE id = $1', [id]);
+            return res.rows[0];
+        }
+        catch(err){
+            console.log("error inserting user...");
+        }
+    },
+    createUser:async(fname, sname,lname, email, password , phone = null, address, isAcademic, dept_id)=>{
+       
+        try{
+        const res = await pool.query(`insert into staff(fname, sname, lname, email, password, phone, address, is_academic, dept_id) values($1,$2,$3,$4,$5,$6,$7,$8,$9)`,[fname, sname, lname, email, password ,phone, address, isAcademic, dept_id]);
+        }
+        catch(err){
+            console.log("error inserting user...");
+        }
+    },
+
+    resetpassUser:  async (password_reset,id) => {
+        
+        try{
+            const res = await pool.query('update staff set password_reset=$1 WHERE id = $2', [password_reset,id]);
+            return res.rows[0];
+        }
+        catch(err){
+            console.log("error inserting user...");
+        }
+    }, 
+
+    updatePass: async (password,id) => {
+        
+        try{
+            const res = await pool.query('update staff set password=$1 WHERE id = $2', [password,id]);
+            return res.rows[0];
+        }
+        catch(err){
+            console.log("error inserting user...");
+        }
+    }, 
+};
+

@@ -1,0 +1,96 @@
+import { Admin } from "../models/admin.js";
+import { Record } from "../models/record.js";
+import { Status } from "../models/status.js";
+import { User } from "../models/staff.js";
+
+
+
+export const displayStaff=async(req,res)=>
+{
+    try {
+      const status= await Status.findById(req.user.id);
+      const generatedStatus=[]
+      for (const item of status) {
+        let singleRecord = [];
+
+        if (item.description === "pending") {
+            singleRecord = await Record.findByStaffId(item.staff_id, item.admin_id);
+        }
+
+        const officeName = await Admin.findById(item.admin_id);
+
+        generatedStatus.push({
+            officeName: officeName,
+            status: item.description,
+            dsc: singleRecord,
+        });
+    };
+        console.log("test 6")
+           if(!status) return res.status(200).json({message:"No status found for you yet.."})
+        res.json({status:generatedStatus});
+      
+    } catch (error) {
+        res.status(401).json({message:"error while fetching data"})
+    }
+
+}
+
+export const displayAll=async(req,res)=>{ 
+        try {
+            const status= await Status.findByAll();
+            if(!status) return res.status(200).json({message:"No status found yet.."})
+            res.json({status:status});
+          
+        } catch (error) {
+            res.status(401).json({message:"error while fetching data"})
+            
+        }
+    
+    }
+
+export const createStatus=async(req,res)=>{
+    const {staffId} = req.body;
+    const staff= await User.findById(staffId);
+    const admins =  await Admin.findByRole('office');
+    let rows=[];
+        try {
+            const rows = [];
+
+            for (const admin of admins) {
+                const isAcademic = staff.is_academic;
+                const officeTypeCheck = isAcademic ? admin.office_type !== 'staff_only' : admin.office_type !== 'academic_only';
+                            
+                if (officeTypeCheck) {
+                    const status = await Record.findIdRecord(admin.id, staff.id) ? 'pending' : 'completed';                    const row = [status, staff.id, admin.id];
+                    rows.push(row);
+                }
+            }
+            const record = await Status.createStatus(rows);
+            res.json({record:record})
+        } catch (error) {
+            res.status(401).json({message:"error while creating data"})   
+        }
+    
+    }
+
+    export const  updateStatus = async(req,res)=>{
+        const {description, staff_id} = req.body;
+        try{
+            Status.updateStatus(description,staff_id,req.admin.id);
+            res.json({messsage:"message sent successfully"});
+        }
+        catch(err){
+            res.json({message:err.message});
+        }
+    }
+
+    export const deletestatus=async (req,res)=>{
+        try{
+            const {staffId}= req.body
+            Status.deleteStatus(staffId);
+            res.json({message:'deleted successfully'})
+        }
+        catch(err){
+            console.log(err.message);
+        }
+    }
