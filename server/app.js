@@ -7,6 +7,7 @@ import adminRoute from './routes/adminRoute.js';
 import { authorize } from './middlewares/authorize.js';
 import recordRoute from './routes/recordRoute.js';
 import statusRoute from './routes/statusRoute.js';
+import clearedRoute from './routes/clearedStaffRoute.js';
 
 dotenv.config();
 const app = express();
@@ -15,6 +16,7 @@ app.use(cookieParser());
 app.use('/record',[authAdmin,authorize(['office'])],recordRoute);
 app.use('/status/admin',[authStaff,authorize(['HR'])],statusRoute);
 app.use('/status',authStaff,statusRoute);
+app.use('/cleared',[authAdmin,authorize(['HR'])],clearedRoute);
 app.use('/admin/vice',[authAdmin,authorize(['Vice']),adminRoute]);
 app.use('/admin',adminRoute);
 app.use('/staff',authStaff,staffRoute);
