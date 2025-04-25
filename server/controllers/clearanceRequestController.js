@@ -1,24 +1,25 @@
+import { Admin } from "../models/admin.js";
 import { Request} from "../models/clearanceRequest.js";
 
 export const displayRequestByDept=async(req,res)=>{
 
-try {
-const request= await Request.findByDeptName(req.admin.id);
-return res.status(200).json({ request });
+  try {
+    const {dept_id} = await Admin.findForRequest(req.admin.id);
+    const request= await Request.findByDeptName(dept_id);
+    return res.status(200).json({ request });
 
 } catch (error) {
- res.status(500).json({ message: error.message });
+    res.status(500).json({ message: error.message });
 }
 
 }
 export const displayAllRequest=async(req,res)=>{
-
     try {
-    const request= await Request.findByDeptName();
+    const request= await Request.findAll();
     return res.status(200).json({ request });
     
     } catch (error) {
-     res.status(500).json({ message: error.message });
+    res.status(500).json({ message: error.message });
     }
     
     }
@@ -26,11 +27,10 @@ export const displayAllRequest=async(req,res)=>{
 
 export const createRequest= async(req,res)=>{
 
-  const{dept_id} = req.body
-  
+    const{id, dept_id} = req.user
   try {
-    const record= await Record.createRecord(item_name,quantity,reason,staff_id,req.admin.id)
-    return res.status(200).json({ record:record });
+    const request = await Request.createRequest(id,new Date(),dept_id)
+    return res.status(200).json({ request:request });
   } catch (error) {
     res.status(500).json({ message: error.message });
   }
@@ -38,27 +38,37 @@ export const createRequest= async(req,res)=>{
 }
 
 
-export const updateRecord=async(req,res)=>{
-const{item_name,quantity,reason} =req.body
+export const updateRequestDept=async(req,res)=>{
+const {request_id} =req.body
 try {
-const record=await Record.updateRecord(item_name,quantity,reason,req.params.id) 
-return res.status(200).json({ record:record });
+const request = await Request.updateRequestDept(request_id) 
+return res.status(200).json({ request });
 } catch (error) {
 res.status(500).json({ message: error.message });
 }
 
 }
 
+export const updateRequestVice=async(req,res)=>{
+  const {request_id} =req.body
+  try {
+  const request=await Request.updateRequestVice(new Date(),request_id) 
+  return res.status(200).json({ request });
+  } catch (error) {
+  res.status(500).json({ message: error.message });
+  }
+  
+  }
 
-export const deleteRecord=async(req,res)=>{
+// export const deleteRequest=async(req,res)=>{
     
-    try {
+//     try {
 
-    const record=await Record.deleteRecord(req.params.id) 
-    return res.status(200).json({ message:"deleted successfully"});
+//     const record=await Record.deleteRecord(req.params.id) 
+//     return res.status(200).json({ message:"deleted successfully"});
 
-    } catch (error) {
-    res.status(500).json({ message: error.message });
-    }
+//     } catch (error) {
+//     res.status(500).json({ message: error.message });
+//     }
     
-    }
+//     }
