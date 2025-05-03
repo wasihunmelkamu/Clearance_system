@@ -13,17 +13,17 @@ export const Request = {
     },
     findAll: async () => {
         try{
-            const res = await pool.query('SELECT * FROM clearance_request where isapprovedbydept = true');
+            const res = await pool.query('SELECT staff.fname as staff_fname, staff.sname as staff_sname, staff.lname as staff_lname  FROM clearance_request join staff on clearance_request.staff_id = staff.id where isapprovedbydept = true');
             return res.rows;
         } catch(err){
             console.log("error while fetching data...");
         }
     },
 
-    createRequest:async(staff_id, created_at,dept_id)=>{
+    createRequest:async(staff_id, created_at,dept_id,current_position,committee_involved,out_committee_involved,unfinished_project,reason, other_comment=null)=>{
        
         try{
-        const res = await pool.query(`insert into clearance_request(staff_id, dept_id) values($1,$2)`,[staff_id, dept_id, created_at]);
+        const res = await pool.query(`insert into clearance_request(staff_id,dept_id, created_at, current_position,committee_involved,out_committee_involved,unfinished_project,reason, other_comment) values($1,$2,$3,$4,$5,$6,$7)`,[staff_id, dept_id, created_at, current_position, committee_involved, out_committee_involved, unfinished_project, reason, other_comment]);
         }catch(err){
             console.log("error while inserting request...");
         }
@@ -33,7 +33,7 @@ export const Request = {
 
     updateRequestVice: async (approved_at,id) => {       
         try{
-            const res = await pool.query('update clearance_request set isapprovedbyvice=true,approved_at=$2 WHERE id = $3', [approved_at, id]);
+            const res = await pool.query('update clearance_request set isapprovedbyvice=true,approved_at=$1 WHERE id = $2', [approved_at, id]);
             return res.rows[0];
         }
         catch(err){
@@ -41,10 +41,10 @@ export const Request = {
         }
     },
     
-    updateRequestDept: async (id) => {
+    updateRequestDept: async (id,other_comment=null) => {
         
         try{
-            const res = await pool.query('update clearance_request set isapprovedbydept=true WHERE id = $1', [id]);
+            const res = await pool.query('update clearance_request set isapprovedbydept=true, other_comment = $1 WHERE id = $2', [other_comment,id]);
             return res.rows[0];
         }
         catch(err){

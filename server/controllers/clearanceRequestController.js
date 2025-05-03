@@ -1,3 +1,4 @@
+import { validationResult } from "express-validator";
 import { Admin } from "../models/admin.js";
 import { Request} from "../models/clearanceRequest.js";
 
@@ -26,10 +27,14 @@ export const displayAllRequest=async(req,res)=>{
 
 
 export const createRequest= async(req,res)=>{
-
+  const errors = validationResult(req);
+  if (!errors.isEmpty()) {
+      return res.status(400).json({ errors: errors.array() });
+  }
     const{id, dept_id} = req.user
+    const {current_position,committee_involved,out_committee_involved,unfinished_project,reason, other_comment} = req.body 
   try {
-    const request = await Request.createRequest(id,new Date(),dept_id)
+    const request = await Request.createRequest(id,new Date(),dept_id,current_position,committee_involved,out_committee_involved,unfinished_project,reason, other_comment)
     return res.status(200).json({ request:request });
   } catch (error) {
     res.status(500).json({ message: error.message });
@@ -39,9 +44,9 @@ export const createRequest= async(req,res)=>{
 
 
 export const updateRequestDept=async(req,res)=>{
-const {request_id} =req.body
+const {request_id, other_comment} =req.body
 try {
-const request = await Request.updateRequestDept(request_id) 
+const request = await Request.updateRequestDept(request_id, other_comment); 
 return res.status(200).json({ request });
 } catch (error) {
 res.status(500).json({ message: error.message });

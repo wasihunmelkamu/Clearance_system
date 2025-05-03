@@ -36,3 +36,7 @@ export const clearedUserMiddleware = [
     body('last_time_salary').isDate().withMessage('put the right time of last date the salary paid'),  
 ]
 
+export const requestMiddleware = [
+    body('current_position').isLength({ min: 2 }).withMessage('current position must be at least 1 characters long'),  
+    body('reason').isLength({ min: 2 }).withMessage('choose the employment type whether it is permanent'),  
+]

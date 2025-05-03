@@ -4,6 +4,8 @@ import dotenv from 'dotenv'
 import jwt from 'jsonwebtoken';
 import nodemailer from 'nodemailer';
 import { validationResult } from 'express-validator';
+import crypto from 'crypto';
+
 
 const transporter = nodemailer.createTransport({
     service:'Gmail',

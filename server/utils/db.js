@@ -6,6 +6,15 @@ dotenv.config();
 
 const pool = new Pool({
     connectionString: process.env.DATABASE_URL,
+    ssl: {
+        rejectUnauthorized: false 
+      }
 });
 
 export { pool };
+
+pool.connect((err)=>{
+    if(err){
+        console.log(err)
+    }
+})
