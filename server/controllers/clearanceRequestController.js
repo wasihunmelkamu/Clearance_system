@@ -2,7 +2,7 @@ import { validationResult } from "express-validator";
 import { Admin } from "../models/admin.js";
 import { Request} from "../models/clearanceRequest.js";
 
-export const displayRequestByDept=async(req,res)=>{
+export const displayRequestByDept = async(req,res)=>{
 
   try {
     const {dept_id} = await Admin.findForRequest(req.admin.id);
@@ -62,7 +62,6 @@ export const updateRequestVice=async(req,res)=>{
   } catch (error) {
   res.status(500).json({ message: error.message });
   }
-  
   }
 
 // export const deleteRequest=async(req,res)=>{
