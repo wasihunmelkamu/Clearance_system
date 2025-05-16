@@ -10,12 +10,18 @@ import recordRoute from './routes/recordRoute.js';
 import statusRoute from './routes/statusRoute.js';
 import clearedRoute from './routes/clearedStaffRoute.js';
 import request from './routes/clearanceRequestRoute.js';
+import helmet from 'helmet'
 
 dotenv.config();
 const app = express();
 app.use(express.json());
 app.use(cookieParser());
 app.use(cors());
+app.use(
+  helmet({
+    contentSecurityPolicy: false,
+  })
+);
 app.use('/record',[authAdmin,authorize(['office'])],recordRoute);
 app.use('/status/admin',[authStaff,authorize(['HR'])],statusRoute);
 app.use('/admin/request',[authAdmin,authorize(['Vice','dept','HR'])],request);
