@@ -94,3 +94,20 @@ export const createStatus=async(req,res)=>{
             console.log(err.message);
         }
     }
+
+    export const progress = async (req, res)=>{
+        try{
+         const progresses= await Status.progressStatus(req.user.id)
+         let pending=0, complete=0, percentage = 0;
+         progresses.forEach((obj)=>{if (obj.description==='pending') pending=pending+1;})
+         complete=(progresses.length)-pending;
+         percentage=(complete/progresses.length)*100;
+         res.json({
+            pendingCount:pending,
+            completedCount:complete,
+            percentage
+         })
+        } catch(e){
+            console.log(e.messages);
+        }
+    }

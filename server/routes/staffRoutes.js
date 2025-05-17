@@ -8,5 +8,5 @@ router.post('/login', login);
 router.post('/forgot_password', forgot_password);
 router.post('/password_reset',password_reset);  
 router.post('/register',registerUserMiddleware,registerUser);
-router.get('/dashboared',authStaff,dashboared);
+router.get('/dashboard',authStaff,dashboared);
 export default router;

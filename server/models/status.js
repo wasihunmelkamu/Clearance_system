@@ -75,5 +75,17 @@ export const Status = {
             console.log("error deleting record ...");
         }
     },
+
+        progressStatus: async (id) => {
+        
+        try{
+            const res = await pool.query('select description from clearance_status WHERE staff_id = $1', [id]);
+            return res.rows;
+        }
+        catch(err){
+            return err;
+        }
+    
+}
 };
 
