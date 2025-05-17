@@ -34,7 +34,7 @@ export const login =async(req,res,next)=>{
             maxAge: 900000000, 
             httpOnly: true, 
             secure: false, 
-            sameSite: 'Strict'
+            sameSite: 'None'
         });
         res.json({user:user});
         
@@ -132,6 +132,7 @@ res.json("finished successfully");
 
 
 export const dashboared=async(req,res)=>{
+    
  res.json(req.user)
 
 }

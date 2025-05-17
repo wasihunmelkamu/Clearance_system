@@ -91,7 +91,7 @@ export const createStatus=async(req,res)=>{
             res.json({message:'deleted successfully'})
         }
         catch(err){
-            console.log(err.message);
+            res.json(err.message);
         }
     }
 
@@ -108,6 +108,6 @@ export const createStatus=async(req,res)=>{
             percentage
          })
         } catch(e){
-            console.log(e.messages);
+            res.json(e.message);
         }
     }
