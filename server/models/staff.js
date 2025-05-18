@@ -58,7 +58,7 @@ export const User = {
             const res = await pool.query('select id as dept_id, name from department');
             return res.rows;
         } catch(err){
-            console.log(err);
+            return err;
         }
     }
 };
