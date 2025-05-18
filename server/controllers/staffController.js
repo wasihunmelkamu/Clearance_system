@@ -124,7 +124,7 @@ export const registerUser = async (req,res)=>{
             return res.status(400).json({ errors: errors.array() });
         }
         const {fname, lname, sname, phone, address, email, is_academic, dept_id} =req.body;
-        const password = fname.sname
+        const password = `${fname}.${sname}`;
         const hashsalt = await bcrypt.genSalt(10);
         const hasedpassword = await bcrypt.hash(password,hashsalt);
         await User.createUser(
