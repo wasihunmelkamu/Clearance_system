@@ -2,6 +2,7 @@ import { Admin } from "../models/admin.js";
 import bcrypt from "bcryptjs";
 import jwt from 'jsonwebtoken';
 import { validationResult } from "express-validator";
+import { User } from "../models/staff.js";
 
 export const login =async(req,res,next)=>{
     console.log(req.body);
@@ -60,4 +61,14 @@ export const registerAdmin = async (req,res)=>{
         username,office_name, role,staff_id,hasedpassword
     ) ;
 res.json("finished successfully");
+}
+
+export const department=async(req,res)=>{
+    try{
+        const depts = await User.staffDept();
+        res.json(depts)
+    } catch(err){
+        res.json({massage:err.message})
+    }
+
 }

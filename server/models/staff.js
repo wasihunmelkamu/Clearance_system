@@ -52,5 +52,14 @@ export const User = {
             console.log("error inserting user...");
         }
     }, 
+
+    staffDept:async ()=>{
+        try{
+            const res = await pool.query('select id as dept_id, name from department');
+            return res.rows;
+        } catch(err){
+            console.log(err);
+        }
+    }
 };
 
