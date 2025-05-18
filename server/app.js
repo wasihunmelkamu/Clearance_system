@@ -23,7 +23,7 @@ app.use(
     contentSecurityPolicy: false,
   })
 );
-app.use('/record',[authAdmin,authorize(['office,HR'])],recordRoute);
+app.use('/record',[authAdmin,authorize(['office','HR'])],recordRoute);
 app.use('/status/admin',[authStaff,authorize(['HR'])],statusRoute);
 app.use('/admin/request',[authAdmin,authorize(['Vice','dept','HR'])],request);
 app.use('/status',authStaff,statusRoute);
