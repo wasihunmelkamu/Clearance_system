@@ -23,7 +23,7 @@ export const login =async(req,res,next)=>{
             maxAge: 900000000, 
             httpOnly: true, 
             secure: false, 
-            sameSite: 'Strict'
+            sameSite: 'Lax'
         });
         switch(admin.role){
             case 'HR':
