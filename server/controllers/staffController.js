@@ -34,7 +34,7 @@ export const login =async(req,res,next)=>{
             maxAge: 900000000, 
             httpOnly: true, 
             secure: false, 
-            sameSite: 'None'
+            sameSite: 'Lax'
         });
         res.json({user:user});
         
