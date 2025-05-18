@@ -130,6 +130,10 @@ export const registerUser = async (req,res)=>{
 res.json("finished successfully");
 }
 
+export const dashboared= async(req,res)=>{
+    res.json(req.user);
+}
+
 
 // const hashsalt = await bcrypt.genSalt(10);
 // const hasedpassword = await bcrypt.hash(password,hashsalt); 
