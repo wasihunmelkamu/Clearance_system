@@ -49,7 +49,7 @@ export const User = {
             return res.rows[0];
         }
         catch(err){
-            console.log("error inserting user...");
+            console.log("error inserting user...3");
         }
     }, 
 
