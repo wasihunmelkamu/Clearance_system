@@ -60,6 +60,22 @@ export const User = {
         } catch(err){
             return err;
         }
+    },
+    logged:async(id)=>{
+        try{
+            const res = await pool.query('select * from logged_users where staff_id = $1',[id]);
+            return res.rows.length > 0 ? true:false;
+        }catch(err){
+            return err;
+        }
+    },
+    addlogger: async(id)=>{
+        try{
+            const res = await pool.query(`insert into logged_users(staff_id) values($1)`,[id]);
+            console.log("successfully Entered");
+        }catch(err){
+            console.log(err);
+        }
     }
 };
 

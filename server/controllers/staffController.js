@@ -36,7 +36,11 @@ export const login =async(req,res,next)=>{
             secure: false, 
             sameSite: 'Lax'
         });
-        res.json({user:user});
+        const logged = await User.logged(user.id);
+        if(!logged){
+            await User.addlogger(user.id);
+        }
+        res.json({user:user, logged});
         
     } catch (error) {
         res.status(500).json({ message: error.message });
