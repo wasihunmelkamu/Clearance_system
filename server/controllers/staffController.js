@@ -105,17 +105,17 @@ res.json({message:"Done working..."});
 }
 
 export const changePass= async(req,res)=>{
-    const {oldpassword, newpassword, confirm_password}=req.body;
+    const {oldPassword, newPassword, confirmPassword}=req.body;
 
-    if(req.user.password !== oldpassword){
-      return res.json({message:"Wrong old password"});
+    if(req.user.Password !== oldPassword){
+      return res.json({message:"Wrong old Password"});
     }
 
-    if(newpassword !== confirm_password){
+    if(newPassword !== confirmPassword){
         return res.json({message:'Passwords mismatch'});
     }
        const hashsalt = await bcrypt.genSalt(10);
-       const hasedpassword = await bcrypt.hash(newpassword,hashsalt); 
+       const hasedpassword = await bcrypt.hash(newPassword,hashsalt); 
        User.updatePass(hasedpassword,req.user);
        res.staus(200).json({message:"successfully changed"});
 }
