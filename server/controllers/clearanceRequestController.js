@@ -32,10 +32,14 @@ export const createRequest= async(req,res)=>{
       return res.status(400).json({ errors: errors.array() });
   }
     const{id, dept_id} = req.user
-    const {position,committee_involved,out_committee_involved,unfinished_project,reason, other_comment} = req.body 
+    const {position,universityCommittees,committees,unfinishedWork,reason, other_comment} = req.body 
+    const committee = Object.entries(committees)
+  .filter(([key, value]) => value === true)
+  .map(([key]) => key)
+  .join(', ');
   try {
-    const request = await Request.createRequest(id,new Date(),dept_id,position,committee_involved,out_committee_involved,unfinished_project,reason, other_comment)
-    return res.status(200).json({ request:request });
+    const request = await Request.createRequest(id,new Date(),dept_id,position,committee,universityCommittees,unfinishedWork,reason, other_comment)
+    return res.status(200).json({ message:"successfull" });
   } catch (error) {
     res.status(500).json({ message: error.message });
   }

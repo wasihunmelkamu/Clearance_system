@@ -20,12 +20,12 @@ export const Request = {
         }
     },
 
-    createRequest:async(staff_id, created_at,dept_id,current_position,committee_involved,out_committee_involved,unfinished_project,reason, other_comment=null)=>{
+    createRequest:async(staff_id, created_at,dept_id,current_position,committee_involved=null,out_committee_involved=null,unfinished_project=null,reason, other_comment=null)=>{
        
         try{
-        const res = await pool.query(`insert into clearance_request(staff_id,dept_id, created_at, current_position,committee_involved,out_committee_involved,unfinished_project,reason, other_comment) values($1,$2,$3,$4,$5,$6,$7)`,[staff_id, dept_id, created_at, current_position, committee_involved, out_committee_involved, unfinished_project, reason, other_comment]);
+        const res = await pool.query(`insert into clearance_request(staff_id,dept_id, created_at, current_position,commitee_involved,out_committee_involved,unfinished_projects,reason, other_comments) values($1,$2,$3,$4,$5,$6,$7,$8,$9)`,[staff_id, dept_id, created_at, current_position, committee_involved, out_committee_involved, unfinished_project, reason, other_comment]);
         }catch(err){
-            console.log("error while inserting request...");
+            console.log(err);
         }
     },
 
