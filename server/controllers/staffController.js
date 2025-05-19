@@ -108,11 +108,14 @@ export const changePass= async(req,res)=>{
     if(!oldpassword || !newpassword || !confirm_password){
         return res.json({message:'please fill all fields'});
     }
+    
+    if(req.user.password !== oldpassword){
+      return res.json({message:"Wrong old password"});
+    }
 
     if(newpassword !== confirm_password){
         return res.json({message:'Passwords mismatch'});
     }
-
        const hashsalt = await bcrypt.genSalt(10);
        const hasedpassword = await bcrypt.hash(newpassword,hashsalt); 
        User.updatePass(hasedpassword,req.user);
