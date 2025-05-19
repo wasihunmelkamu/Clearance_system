@@ -28,16 +28,16 @@ export const login =async(req,res,next)=>{
         });
         switch(admin.role){
             case 'HR':
-                res.status(200).json({ message: 'HR' });
+                res.status(200).json({ role: 'HR' });
                 break;
             case 'Vice':
-                res.status(200).json({ message: 'Vice president' });
+                res.status(200).json({ role: 'Vice president' });
                 break;
             case 'office':
-                res.status(200).json({ message: 'office' });
+                res.status(200).json({ role: 'office' });
                 break;
             default:
-                res.status(403).json({ message: 'forbidden' }); 
+                res.status(403).json({ role: 'forbidden' }); 
           }
         
     } catch (error) {

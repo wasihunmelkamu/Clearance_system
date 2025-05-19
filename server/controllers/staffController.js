@@ -40,6 +40,7 @@ export const login =async(req,res,next)=>{
         if(!logged){
             await User.addlogger(user.id);
         }
+        user.role="staff";
         res.json({user:user, logged});
         
     } catch (error) {
@@ -105,10 +106,7 @@ res.json({message:"Done working..."});
 
 export const changePass= async(req,res)=>{
     const {oldpassword, newpassword, confirm_password}=req.body;
-    if(!oldpassword || !newpassword || !confirm_password){
-        return res.json({message:'please fill all fields'});
-    }
-    
+
     if(req.user.password !== oldpassword){
       return res.json({message:"Wrong old password"});
     }
