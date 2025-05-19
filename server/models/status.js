@@ -17,15 +17,40 @@ export const Status = {
         
         try{
             const res = await pool.query(`
-    SELECT DISTINCT ON (cs.staff_id) cs.description, cs.updated_at, s.fname,s.sname,s.lname
-    FROM clearance_status cs
-    JOIN staff s ON cs.staff_id = s.id
-    ORDER BY cs.staff_id, cs.id DESC;
-`);
+        SELECT 
+            staff_id,
+            description,
+            updated_at,
+            fname,
+            sname,
+            lname,
+            email
+        FROM (
+            SELECT 
+                cs.staff_id, 
+                cs.description, 
+                cs.updated_at,
+                s.fname,
+                s.sname,
+                s.lname,
+                s.email,
+                CASE 
+                    WHEN COUNT(CASE WHEN cs.description = 'pending' THEN 1 END) = 0 THEN 'completed'
+                    ELSE 'pending'
+                END AS status,
+                ROW_NUMBER() OVER (PARTITION BY cs.staff_id ORDER BY cs.updated_at DESC) AS rn
+            FROM 
+                clearance_status cs
+            JOIN 
+                staff s ON cs.staff_id = s.id
+            GROUP BY 
+                cs.staff_id, cs.description, cs.updated_at, s.fname, s.sname, s.lname, s.email
+        ) sub WHERE rn = 1;
+    `);
             return res.rows;
         }
         catch(err){
-            console.log("error while fetching data...");
+            console.log(err);
         }
     },
     createStatus: async (rows) => {

@@ -62,13 +62,3 @@ export const registerAdmin = async (req,res)=>{
     ) ;
 res.json("finished successfully");
 }
-
-export const department=async(req,res)=>{
-    try{
-        const depts = await User.staffDept();
-        res.json(depts)
-    } catch(err){
-        res.json({massage:err.message})
-    }
-
-}

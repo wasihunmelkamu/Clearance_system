@@ -13,7 +13,7 @@ export const Request = {
     },
     findAll: async () => {
         try{
-            const res = await pool.query('SELECT staff.fname as staff_fname, staff.sname as staff_sname, staff.lname as staff_lname  FROM clearance_request join staff on clearance_request.staff_id = staff.id where isapprovedbydept = true');
+            const res = await pool.query('SELECT staff.fname as staff_fname, staff.sname as staff_sname, staff.lname as staff_lname, staff.email  FROM clearance_request join staff on clearance_request.staff_id = staff.id where isapprovedbydept = true');
             return res.rows;
         } catch(err){
             console.log("error while fetching data...");

@@ -1,5 +1,6 @@
 import express from'express';
 import { createStatus, deletestatus, displayAll, displayStaff, progress } from '../controllers/statusController.js';
+import { request } from '../controllers/dashboardController.js';
 
 const router = express.Router();
 
@@ -8,5 +9,6 @@ router.get('/display',displayStaff);
 router.get('/displayall',displayAll);
 router.delete('/delete',deletestatus);
 router.get('/progress',progress);
+router.get('/request', request);
 
 export default router;
