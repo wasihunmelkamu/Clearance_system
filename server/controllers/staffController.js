@@ -107,7 +107,7 @@ res.json({message:"Done working..."});
 export const changePass= async(req,res)=>{
     const {oldPassword, newPassword, confirmPassword}=req.body;
 
-    if(req.user.Password !== oldPassword){
+    if(req.user.password !== oldPassword){
       return res.json({message:"Wrong old Password"});
     }
 
