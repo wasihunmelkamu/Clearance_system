@@ -117,18 +117,23 @@ export const changePass= async(req,res)=>{
 
 
 export const registerUser = async (req,res)=>{
-    const errors = validationResult(req);
-    if (!errors.isEmpty()) {
-        return res.status(400).json({ errors: errors.array() });
+    try {
+
+        const errors = validationResult(req);
+        if (!errors.isEmpty()) {
+            return res.status(400).json({ errors: errors.array() });
+        }
+        const {fname, lname, sname, phone, address, email, is_academic, dept_id} =req.body;
+        const password = `${fname}.${sname}`;
+        const hashsalt = await bcrypt.genSalt(10);
+        const hasedpassword = await bcrypt.hash(password,hashsalt);
+        await User.createUser(
+            fname, sname, lname, email, hasedpassword, phone, address, is_academic, dept_id
+        ) ;
+        res.json("finished successfully");
+    } catch(err){
+        res.json({message:err.message})
     }
-    const {fname, lname, sname, phone, address, email, is_academic, dept_id} =req.body;
-    const password = fname.sname
-    const hashsalt = await bcrypt.genSalt(10);
-    const hasedpassword = await bcrypt.hash(password,hashsalt);
-    await User.createUser(
-        fname, sname, lname, email, hasedpassword, phone, address, is_academic, dept_id
-    ) ;
-res.json("finished successfully");
 }
 
 export const dashboared= async(req,res)=>{

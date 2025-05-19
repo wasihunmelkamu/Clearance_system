@@ -36,6 +36,6 @@ export const clearedUserMiddleware = [
 ]
 
 export const requestMiddleware = [
-    body('current_position').isLength({ min: 2 }).withMessage('current position must be at least 1 characters long'),  
+    body('position').isLength({ min: 2 }).withMessage('current position must be at least 1 characters long'),  
     body('reason').isLength({ min: 2 }).withMessage('choose the employment type whether it is permanent'),  
 ]

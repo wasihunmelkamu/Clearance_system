@@ -32,9 +32,9 @@ export const createRequest= async(req,res)=>{
       return res.status(400).json({ errors: errors.array() });
   }
     const{id, dept_id} = req.user
-    const {current_position,committee_involved,out_committee_involved,unfinished_project,reason, other_comment} = req.body 
+    const {position,committee_involved,out_committee_involved,unfinished_project,reason, other_comment} = req.body 
   try {
-    const request = await Request.createRequest(id,new Date(),dept_id,current_position,committee_involved,out_committee_involved,unfinished_project,reason, other_comment)
+    const request = await Request.createRequest(id,new Date(),dept_id,position,committee_involved,out_committee_involved,unfinished_project,reason, other_comment)
     return res.status(200).json({ request:request });
   } catch (error) {
     res.status(500).json({ message: error.message });

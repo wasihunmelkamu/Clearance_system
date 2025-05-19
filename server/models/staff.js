@@ -24,10 +24,10 @@ export const User = {
     createUser:async(fname, sname,lname, email, password , phone = null, address, isAcademic, dept_id)=>{
        
         try{
-        const res = await pool.query(`insert into staff(fname, sname, lname, email, password, phone, address, is_academic, dept_id) values($1,$2,$3,$4,$5,$6,$7,$8,$9)`,[fname, sname, lname, email, password ,phone, address, isAcademic, dept_id]);
-        }
+        const res = await pool.query(`insert into staff(fname, sname, lname, email, password, phone, address, is_academic, dept_id) values($1,$2,$3,$4,$5,$6,$7,$8,$9)`,[fname, sname, lname, email, password ,phone, address, isAcademic, dept_id]);    
+    }
         catch(err){
-            console.log("error inserting user...");
+            return ("error inserting user...");
         }
     },
 
