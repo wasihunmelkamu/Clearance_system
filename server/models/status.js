@@ -17,36 +17,31 @@ export const Status = {
         
         try{
             const res = await pool.query(`
-        SELECT 
-            staff_id,
-            description,
-            updated_at,
-            fname,
-            sname,
-            lname,
-            email
-        FROM (
-            SELECT 
-                cs.staff_id, 
-                cs.description, 
-                cs.updated_at,
-                s.fname,
-                s.sname,
-                s.lname,
-                s.email,
-                CASE 
-                    WHEN COUNT(CASE WHEN cs.description = 'pending' THEN 1 END) = 0 THEN 'completed'
-                    ELSE 'pending'
-                END AS status,
-                ROW_NUMBER() OVER (PARTITION BY cs.staff_id ORDER BY cs.updated_at DESC) AS rn
-            FROM 
-                clearance_status cs
-            JOIN 
-                staff s ON cs.staff_id = s.id
-            GROUP BY 
-                cs.staff_id, cs.description, cs.updated_at, s.fname, s.sname, s.lname, s.email
-        ) sub WHERE rn = 1;
-    `);
+         SELECT 
+    s.id AS staff_id,
+    s.fname,
+    s.sname,
+    s.lname,
+    s.email,
+    latest.updated_at,
+    CASE 
+        WHEN EXISTS (
+            SELECT 1 
+            FROM clearance_status cs 
+            WHERE cs.staff_id = s.id 
+              AND cs.description = 'pending'
+        ) THEN 'pending'
+        ELSE 'completed'
+    END AS status
+FROM staff s
+JOIN LATERAL (
+    SELECT cs.updated_at
+    FROM clearance_status cs
+    WHERE cs.staff_id = s.id
+    ORDER BY cs.updated_at DESC
+    LIMIT 1
+) AS latest ON true;
+ `);
             return res.rows;
         }
         catch(err){
