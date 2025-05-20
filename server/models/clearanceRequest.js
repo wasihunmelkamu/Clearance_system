@@ -2,7 +2,7 @@ import { pool } from "../utils/db.js";
 
 export const Request = {
 
-   findByDeptName: async (deptId) => {
+   findByDept: async (deptId) => {
         
         try{
             const res = await pool.query('SELECT staff.fname as staff_fname, staff.sname as staff_sname, staff.lname as staff_lname  FROM clearance_request join staff on clearance_request.staff_id = staff.id WHERE dept_id = $1 and isapprovedbydept=false', [deptId]);
@@ -12,6 +12,15 @@ export const Request = {
         }
     },
     findForVice: async () => {
+        try{
+            const res = await pool.query('SELECT staff.id as staff_id,staff.fname as staff_fname, staff.sname as staff_sname, staff.lname as staff_lname, staff.email  FROM clearance_request join staff on clearance_request.staff_id = staff.id where isapprovedbyvice=false');
+            return res.rows;
+        } catch(err){
+            console.log("error while fetching data...");
+        }
+    },
+    
+    findAll: async () => {
         try{
             const res = await pool.query('SELECT staff.id as staff_id,staff.fname as staff_fname, staff.sname as staff_sname, staff.lname as staff_lname, staff.email  FROM clearance_request join staff on clearance_request.staff_id = staff.id where isapprovedbyvice=false');
             return res.rows;

@@ -14,9 +14,10 @@ export const displayRequestByDept = async(req,res)=>{
 }
 
 }
-export const displayAllRequest=async(req,res)=>{
+export const displayRequestDept=async(req,res)=>{
     try {
-    const request= await Request.findAll();
+
+    const request= await Request.findByDept();
     return res.status(200).json({ request });
     
     } catch (error) {
@@ -25,7 +26,7 @@ export const displayAllRequest=async(req,res)=>{
     
     }
 
-    export const displayRequest=async(req,res)=>{
+    export const displayRequestVice=async(req,res)=>{
     try {
     const request= await Request.findForVice();
     return res.status(200).json({ request });
