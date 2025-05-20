@@ -5,7 +5,7 @@ export const Record = {
    findByOfficeName: async (adminId) => {
         
         try{
-            const res = await pool.query('SELECT * FROM credit_record WHERE admin_id = $1', [adminId]);
+            const res = await pool.query('SELECT cr.*, s.fname,  s.lname,  s.sname FROM credit_record cr join staff s on s.id = cr.staff_id WHERE admin_id = $1', [adminId]);
             return res.rows;
         }
         catch(err){
@@ -66,6 +66,5 @@ export const Record = {
         console.log("error while fetching data...");
     }
 },
-
 
    }
