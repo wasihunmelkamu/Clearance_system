@@ -6,25 +6,14 @@ export const displayRequestByDept = async(req,res)=>{
 
   try {
     const {dept_id} = await Admin.findForRequest(req.admin.id);
-    const request= await Request.findByDeptName(dept_id);
-    return res.status(200).json({ request });
+    const request= await Request.findByDept(dept_id);
+    return res.status(200).json(request);
 
 } catch (error) {
     res.status(500).json({ message: error.message });
 }
 
 }
-export const displayRequestDept=async(req,res)=>{
-    try {
-
-    const request= await Request.findByDept();
-    return res.status(200).json({ request });
-    
-    } catch (error) {
-    res.status(500).json({ message: error.message });
-    }
-    
-    }
 
     export const displayRequestVice=async(req,res)=>{
     try {
