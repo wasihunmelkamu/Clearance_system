@@ -5,10 +5,10 @@ export const Request = {
    findByDept: async (deptId) => {
         
         try{
-            const res = await pool.query('SELECT cr.staff_id as staff_id, s.fname as staff_fname, s.sname as staff_sname, s.lname as staff_lname, s.email, cr.current_position, cr.unfinished_projects, cr.reason, cr.created_at, d.name as dept_name FROM clearance_request cr join staff s on cr.staff_id = s.id join department d on d.id = cr.dept_id WHERE dept_id = $1 and isapprovedbydept=false', [deptId]);
+            const res = await pool.query('SELECT cr.staff_id as staff_id, s.fname as staff_fname, s.sname as staff_sname, s.lname as staff_lname, s.email, cr.current_position, cr.unfinished_projects, cr.reason, cr.created_at, d.name as dept_name FROM clearance_request cr join staff s on cr.staff_id = s.id join department d on d.id = cr.dept_id WHERE cr.dept_id = $1 and isapprovedbydept=false', [deptId]);
             return res.rows;
         } catch(err){
-            console.log("error while fetching data...");
+            console.log(err);
         }
     },
     findForVice: async () => {
@@ -17,15 +17,6 @@ export const Request = {
             return res.rows;
         } catch(err){
             console.log(err);
-        }
-    },
-    
-    findAll: async () => {
-        try{
-            const res = await pool.query('SELECT staff.id as staff_id,staff.fname as staff_fname, staff.sname as staff_sname, staff.lname as staff_lname, staff.email, staff.current_position, staff.unfinished_projects, staff.reason, staff.created_at  FROM clearance_request join staff on clearance_request.staff_id = staff.id where isapprovedbyvice=true');
-            return res.rows;
-        } catch(err){
-            console.log("error while fetching data...");
         }
     },
     findForHR: async () => {
