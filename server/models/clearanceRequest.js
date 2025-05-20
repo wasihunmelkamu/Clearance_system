@@ -2,26 +2,26 @@ import { pool } from "../utils/db.js";
 
 export const Request = {
 
-   findByDeptName: async (deptId) => {
+   findByDept: async (deptId) => {
         
         try{
-            const res = await pool.query('SELECT staff.fname as staff_fname, staff.sname as staff_sname, staff.lname as staff_lname  FROM clearance_request join staff on clearance_request.staff_id = staff.id WHERE dept_id = $1 and isapprovedbydept=false', [deptId]);
+            const res = await pool.query('SELECT cr.staff_id as staff_id, s.fname as staff_fname, s.sname as staff_sname, s.lname as staff_lname, s.email, cr.current_position, cr.unfinished_projects, cr.reason, cr.created_at, d.name as dept_name FROM clearance_request cr join staff s on cr.staff_id = s.id join department d on d.id = cr.dept_id WHERE cr.dept_id = $1 and isapprovedbydept=false', [deptId]);
             return res.rows;
         } catch(err){
-            console.log("error while fetching data...");
+            console.log(err);
         }
     },
     findForVice: async () => {
         try{
-            const res = await pool.query('SELECT staff.id as staff_id,staff.fname as staff_fname, staff.sname as staff_sname, staff.lname as staff_lname, staff.email  FROM clearance_request join staff on clearance_request.staff_id = staff.id where isapprovedbyvice=false');
+            const res = await pool.query('SELECT cr.staff_id as staff_id, s.fname as staff_fname, s.sname as staff_sname, s.lname as staff_lname, s.email, cr.current_position, cr.unfinished_projects, cr.reason, cr.created_at, d.name as dept_name FROM clearance_request cr join staff s on cr.staff_id = s.id join department d on d.id = cr.dept_id where isapprovedbyvice=false');
             return res.rows;
         } catch(err){
-            console.log("error while fetching data...");
+            console.log(err);
         }
     },
     findForHR: async () => {
         try{
-            const res = await pool.query('SELECT staff.id as staff_id,staff.fname as staff_fname, staff.sname as staff_sname, staff.lname as staff_lname, staff.email  FROM clearance_request join staff on clearance_request.staff_id = staff.id where isapprovedbyHR=false');
+            const res = await pool.query('SELECT cr.staff_id as staff_id, s.fname as staff_fname, s.sname as staff_sname, s.lname as staff_lname, s.email, cr.current_position, cr.unfinished_projects, cr.reason, cr.created_at, d.name as dept_name FROM clearance_request cr join staff s on cr.staff_id = s.id join department d on d.id = cr.dept_id where isapprovedbyHR=false');
             return res.rows;
         } catch(err){
             console.log("error while fetching data...");

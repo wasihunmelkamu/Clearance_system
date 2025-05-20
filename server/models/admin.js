@@ -69,7 +69,7 @@ findByRole: async (role) => {
 
 findForRequest: async(id)=>{
     try{
-        const deptID = await pool.query(`select department.id as dept_id,department.name as dept_name from admin join staff admin.staff_id = staff.id join department on staff.dept_id = department.id where admin.id=$1`)
+        const deptID = await pool.query(`select department.id as dept_id,department.name as dept_name from admin join staff on admin.staff_id = staff.id join department on staff.dept_id = department.id where admin.id=$1`,[id])
         return deptID.rows[0];   
     } catch(err){
 
