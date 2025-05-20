@@ -24,7 +24,7 @@ export const clearedUserMiddleware = [
     body('position').isLength({ min: 2 }).withMessage('position must be at least 1 characters long'),  
     body('birth_date').isDate().withMessage('Enter valid birth date'),  
     body('employment_date').isDate().withMessage('Enter avalid date'),
-    body('empployment_type').isLength({ min: 2 }).withMessage('choose the employment type whether it is permanent'),  
+    body('employment_type').isLength({ min: 2 }).withMessage('choose the employment type whether it is permanent'),  
     body('salary').isInt().withMessage('salary must be at least 3 digits long'),  
     body('educational_level').isLength({ min: 2 }).withMessage('Enter the level of eduaction the staff had'),  
     body('education_field').isLength({ min: 2 }).withMessage('Choose the field of educational status'),  
