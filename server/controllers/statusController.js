@@ -111,5 +111,3 @@ export const createStatus=async(req,res)=>{
             res.json(e.message);
         }
     }
-
-    export 
