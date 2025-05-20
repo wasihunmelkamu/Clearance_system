@@ -25,7 +25,7 @@ app.use(
 );
 app.use('/record',[authAdmin,authorize(['office','HR'])],recordRoute);
 app.use('/status/admin',[authAdmin,authorize(['HR'])],statusRoute);
-app.use('/admin/request',[authAdmin,authorize(['Vice','dept','HR'])],request);
+app.use('/request/admin',[authAdmin,authorize(['Vice','dept','HR'])],request);
 app.use('/status',authStaff,statusRoute);
 app.use('/cleared',[authAdmin,authorize(['HR'])],clearedRoute);
 app.use('/admin/vice',[authAdmin,authorize(['Vice']),adminRoute]);
