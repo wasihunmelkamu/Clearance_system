@@ -122,7 +122,6 @@ export const changePass= async(req,res)=>{
 
 export const registerUser = async (req,res)=>{
     try {
-
         const errors = validationResult(req);
         if (!errors.isEmpty()) {
             return res.status(400).json({ errors: errors.array() });

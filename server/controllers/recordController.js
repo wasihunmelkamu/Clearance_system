@@ -1,4 +1,5 @@
 import { Record } from "../models/record.js";
+import { User } from "../models/staff.js";
 
 export const displayRecord=async(req,res)=>{
 
@@ -14,11 +15,15 @@ return res.status(200).json({ record });
 
 
 export const createRecord= async(req,res)=>{
-  const{item_name,quantity,reason,staff_id} = req.body
+  const{itemName,quantity,reason,idNumber} = req.body
   
   try {
-    const record= await Record.createRecord(item_name,quantity,reason,staff_id,req.admin.id)
-    return res.status(200).json({ record:record });
+    if(idNumber.length!=7 || !idNumber.includes('ETS')){
+      return res.status(400).json({message:"Invalid ID Number"})
+    }
+    const staff = await User.findByIdNum(idNumber); 
+    const record= await Record.createRecord(itemName,quantity,reason,staff.id,req.admin.id)
+    return res.status(200).json({ message:"successfully created" });
   } catch (error) {
     res.status(500).json({ message: error.message });
   }
@@ -27,9 +32,9 @@ export const createRecord= async(req,res)=>{
 
 
 export const updateRecord=async(req,res)=>{
-const{item_name,quantity,reason} =req.body
+const{itemName,quantity,reason} =req.body
 try {
-const record=await Record.updateRecord(item_name,quantity,reason,req.params.id) 
+const record=await Record.updateRecord(itemName,quantity,reason,req.params.id) 
 return res.status(200).json({ record:record });
 } catch (error) {
 res.status(500).json({ message: error.message });

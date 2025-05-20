@@ -18,7 +18,7 @@ export const Record = {
         const res = await pool.query(`insert into credit_record(item_name, quantity, reason, staff_id, admin_id) values($1,$2,$3,$4,$5)`,[itemName,quantity,reason,staff_id,admin_id]);
         }
         catch(err){
-            console.log("error while inserting record...");
+            console.log(err);
         }
     },
 

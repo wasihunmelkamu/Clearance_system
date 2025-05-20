@@ -21,6 +21,15 @@ export const User = {
             console.log("error inserting user...");
         }
     },
+       findByIdNum: async (idNum) => {
+        try{
+            const res = await pool.query('SELECT id FROM staff WHERE id_number = $1', [idNum]);
+            return res.rows[0];
+        }
+        catch(err){
+            console.log("error inserting user...");
+        }
+    },
     createUser:async(fname, sname,lname, email, password , phone = null, address, isAcademic, dept_id)=>{
        
         try{
@@ -49,7 +58,7 @@ export const User = {
             return res.rows[0];
         }
         catch(err){
-            console.log("error inserting user...3");
+            console.log("error inserting user...");
         }
     }, 
 
