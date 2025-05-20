@@ -2,7 +2,7 @@ import { pool } from "../utils/db.js";
 
 export const clearedStaff = {
     findAllCleared:async ()=>{
-        const res = await pool.query(`select fname, sname, lname, position from cleared_staff limit 10`);
+        const res = await pool.query(`select * from cleared_staff`);
         return res.rows; 
     },
 

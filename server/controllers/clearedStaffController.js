@@ -3,7 +3,7 @@ import { clearedStaff } from "../models/clearedStaff.js";
 
 export const displayCleared =async (req,res)=>{
     try{
-        const allcleared = clearedStaff.findAllCleared();
+        const allcleared = await clearedStaff.findAllCleared();
         res.json({message:allcleared});
     } catch(err){
         res.json({message:"error displaying the cleared staffs"})
