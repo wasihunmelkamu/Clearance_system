@@ -6,6 +6,8 @@ export const clearedStaff = {
         return res.rows; 
     },
 
+
+
     getInfocleared:async(id)=>{
         try{
             const res = await pool.query(`select * from cleared_staff where id=$1`,[id]);

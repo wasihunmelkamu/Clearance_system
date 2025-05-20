@@ -12,7 +12,7 @@ export const displayCleared =async (req,res)=>{
 
 export const InfoCleared= async (req,res)=>{
     try{
-        const cleared_info = clearedStaff.getInfocleared(req.params.id);
+        const cleared_info = await clearedStaff.getInfocleared(req.params.id);
         res.json({message:cleared_info});
     } catch(err){
         res.json({message:"error displaying the information about cleared staff"})
