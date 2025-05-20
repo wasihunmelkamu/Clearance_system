@@ -155,6 +155,16 @@ export const allStaff=async(req,res)=>{
     }
 }
 
+export const StaffDetail=async(req,res)=>{
+    
+    try {
+       const staff=await User.findById(req.params.id);
+       res.status(200).json(staff)
+    } catch (err) {
+      res.json({message:err.message})
+    }
+}
+
 
 // const hashsalt = await bcrypt.genSalt(10);
 // const hasedpassword = await bcrypt.hash(password,hashsalt); 

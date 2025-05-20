@@ -1,7 +1,7 @@
 import express from 'express';
 import { login, dashboard, registerAdmin} from '../controllers/adminController.js';
 import { registerAdminMiddleware, registerUserMiddleware } from '../middlewares/validation.js';
-import { allStaff, registerUser } from '../controllers/staffController.js';
+import { allStaff, registerUser, StaffDetail } from '../controllers/staffController.js';
 import { department } from '../controllers/dashboardController.js';
 
 const router=express.Router();
@@ -10,7 +10,8 @@ router.post('/login', login);
 router.post('/register',registerUserMiddleware,registerUser);
 router.get('/dashboard', dashboard);
 router.get('/department',department);
-router.get('/allstaff',allStaff)
+router.get('/allstaffs',allStaff)
+router.get('/allstaffs/:id',StaffDetail)
 
 
 export default router;
