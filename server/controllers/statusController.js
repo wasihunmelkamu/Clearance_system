@@ -101,7 +101,7 @@ export const createStatus=async(req,res)=>{
          let pending=0, complete=0, percentage = 0;
          progresses.forEach((obj)=>{if (obj.description==='pending') pending=pending+1;})
          complete=(progresses.length)-pending;
-         percentage=(complete/progresses.length)*100;
+         percentage=(complete/progresses.length)*100 || 0;
          res.json({
             pendingCount:pending,
             completedCount:complete,
