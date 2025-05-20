@@ -5,7 +5,7 @@ export const Request = {
    findByDept: async (deptId) => {
         
         try{
-            const res = await pool.query('SELECT cr.staff_id as staff_id, s.fname as staff_fname, s.sname as staff_sname, s.lname as staff_lname, s.email, cr.current_position, cr.unfinished_projects, cr.reason, cr.created_at, d.name as dept_name FROM clearance_request cr join staff s on cr.staff_id = s.id join department d on d.id = cr.dept_id WHERE cr.dept_id = $1 and isapprovedbydept=false', [deptId]);
+            const res = await pool.query('SELECT cr.staff_id, s.fname as staff_fname, s.lname as staff_lname, s.sname as staff_sname, s.email, cr.current_position, cr.unfinished_projects, cr.reason, cr.created_at, d.name as dept_name FROM clearance_request cr join staff s on cr.staff_id = s.id join department d on d.id = cr.dept_id WHERE cr.dept_id = $1 and isapprovedbydept=false', [deptId]);
             return res.rows;
         } catch(err){
             console.log(err);
@@ -13,7 +13,7 @@ export const Request = {
     },
     findForVice: async () => {
         try{
-            const res = await pool.query('SELECT cr.staff_id as staff_id, s.fname as staff_fname, s.sname as staff_sname, s.lname as staff_lname, s.email cr.created_at, d.name as dept_name FROM clearance_request cr join staff s on cr.staff_id = s.id join department d on d.id = cr.dept_id where isapprovedbyvice=false');
+            const res = await pool.query('SELECT cr.staff_id, s.fname as staff_fname, s.lname as staff_lname, s.sname as staff_sname, s.email cr.created_at, d.name as dept_name FROM clearance_request cr join staff s on cr.staff_id = s.id join department d on d.id = cr.dept_id where isapprovedbyvice=false');
             return res.rows;
         } catch(err){
             console.log(err);
@@ -21,7 +21,7 @@ export const Request = {
     },
     findForHR: async () => {
         try{
-            const res = await pool.query('SELECT cr.staff_id as staff_id, s.fname as staff_fname, s.sname as staff_sname, s.lname as staff_lname, s.email cr.created_at, d.name as dept_name FROM clearance_request cr join staff s on cr.staff_id = s.id join department d on d.id = cr.dept_id where isapprovedbyHR=false');
+            const res = await pool.query('SELECT cr.staff_id, s.fname as staff_fname, s.lname as staff_lname, s.sname as staff_sname, s.email cr.created_at, d.name as dept_name FROM clearance_request cr join staff s on cr.staff_id = s.id join department d on d.id = cr.dept_id where isapprovedbyHR=false');
             return res.rows;
         } catch(err){
             console.log("error while fetching data...");
@@ -46,29 +46,30 @@ export const Request = {
             return res.rows[0];
         }
         catch(err){
-            console.log("error updating request ...");
+            console.log(err);
         }
     },
     
     updateRequestDept: async (id,other_comment=null) => {
         
         try{
-            const res = await pool.query('update clearance_request set isapprovedbydept=true, other_comment = $1 WHERE id = $2', [other_comment,id]);
+            const res = await pool.query('update clearance_request set isapprovedbydept=true, other_comments = $1 WHERE id = $2', [other_comment,id]);
             return res.rows[0];
         }
         catch(err){
-            console.log("error updating request ...");
+            console.log(err);
         }
     },
 
     deleteRequest: async (id) => {
         try{
-            const res = await pool.query('delete from clearance_request WHERE id = $1', [id]);
+            const res = await pool.query('delete from clearance_request WHERE staff_id = $1', [id]);
             res.json({message:"deleted successfully"})
         }
         catch(err){
-            console.log("error deleting request ...");
+            if(err.code=='DUP') return console.log(err.message);
         }
+        return console.log(err.message);
     }
 };
 
