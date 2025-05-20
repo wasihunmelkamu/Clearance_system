@@ -145,6 +145,17 @@ export const dashboared= async(req,res)=>{
 }
 
 
+export const allStaff=async(req,res)=>{
+    
+    try {
+       const staffs=await User.findAll();
+       res.status(200).json(staffs)
+    } catch (err) {
+      res.json({message:err.message})
+    }
+}
+
+
 // const hashsalt = await bcrypt.genSalt(10);
 // const hasedpassword = await bcrypt.hash(password,hashsalt); 
 // console.log(hasedpassword);

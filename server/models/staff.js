@@ -1,7 +1,20 @@
 import { pool } from "../utils/db.js"; // Ensure the path is correct
 
 export const User = {
+
+
+        findAll: async () => {
+        
+        try{
+            const res = await pool.query('SELECT id, fname, sname, lname,email,phone FROM staff');
+            return res.rows;
+        }
+        catch(err){
+            console.log("error getting user...");
+        }
+    },
     findByEmail: async (email) => {
+        
         
         try{
             const res = await pool.query('SELECT * FROM staff WHERE email = $1', [email]);

@@ -12,4 +12,5 @@ router.post('/forgot_password', forgot_password);
 router.post('/password_reset',password_reset);  
 router.get('/dashboard',authStaff,dashboared);
 router.post('/changepassword',changePass);
+
 export default router;
