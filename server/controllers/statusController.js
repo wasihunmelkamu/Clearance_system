@@ -17,10 +17,8 @@ export const displayStaff=async(req,res)=>
             singleRecord = await Record.findByStaffId(item.staff_id, item.admin_id);
         }
 
-        const officeName = await Admin.findById(item.admin_id);
-
         generatedStatus.push({
-            officeName: officeName,
+            officeName: item.office_name,
             status: item.description,
             dsc: singleRecord,
         });
@@ -61,7 +59,7 @@ export const createStatus=async(req,res)=>{
                 const officeTypeCheck = isAcademic ? admin.office_type !== 'staff_only' : admin.office_type !== 'academic_only';
                             
                 if (officeTypeCheck) {
-                    const status = await Record.findIdRecord(admin.id, staff.id) ? 'pending' : 'completed';                    const row = [status, staff.id, admin.id];
+                    const status = (await Record.findIdRecord(admin.id, staff.id)).length ? 'pending' : 'completed';                    const row = [status, staff.id, admin.id];
                     rows.push(row);
                 }
             }
@@ -109,5 +107,25 @@ export const createStatus=async(req,res)=>{
          })
         } catch(e){
             res.json(e.message);
+        }
+    }
+
+    export const displayForIn = async(req, res)=>{
+            const response = await Status.findById(req.params.id);  
+           const promises = response.map(async (data) => {
+        const rec = await Record.findIdRecord(data.admin_id, data.staff_id);
+         if (rec.length > 0) {
+             data.item_name = rec[0].item_name;
+        } else {
+            data.item_name = "Nothing";
+        }
+         return data;
+      });
+       try {
+       const updatedResponse = await Promise.all(promises);
+        res.status(200).json({ data: updatedResponse });
+
+        }catch(err){
+            res.status(500).json({message:"unsuccessfull...please try again"})
         }
     }

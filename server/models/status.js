@@ -5,11 +5,17 @@ export const Status = {
    findById: async (staff_id) => {
         
         try{
-            const res = await pool.query('SELECT * FROM clearance_status WHERE staff_id = $1', [staff_id]);
-            return res.rows;
+            const res = await pool.query(`SELECT 
+                cs.id, cs.staff_id, cs.description, cs.updated_at,cs.admin_id , s.fname, s.lname, s.sname, ad.office_name 
+                FROM clearance_status cs 
+                join staff s on s.id = cs.staff_id
+                join admin ad on ad.id = cs.admin_id
+                WHERE cs.staff_id = $1`, [staff_id]);
+            console.log(res.rows);
+                return res.rows;
         }
         catch(err){
-            console.log("error while fetching data...");
+            console.log(err);
         }
     },
 
@@ -106,6 +112,6 @@ JOIN LATERAL (
             return err;
         }
     
-}
+},
 };
 

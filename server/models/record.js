@@ -48,14 +48,13 @@ export const Record = {
     },
     findIdRecord:async (admin_id,staff_id)=>{
         try{
-            const record= await pool.query(`select id from credit_record where staff_id=$1 and admin_id=$2`,[staff_id,admin_id]);
-            return record.rows.length; 
+            const record= await pool.query(`select id,item_name from credit_record where staff_id=$1 and admin_id=$2`,[staff_id,admin_id]);
+            return record.rows; 
         }
      catch(err){
        console.log("error deleting record ...");
       }
    },
-
 
    findByStaffId: async (staffId,adminId) => {
         
