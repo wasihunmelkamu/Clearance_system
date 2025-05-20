@@ -13,15 +13,14 @@ export const User = {
             console.log("error getting user...");
         }
     },
-    findByEmail: async (email) => {
-        
+    findByEmail: async (email) => {       
         
         try{
             const res = await pool.query('SELECT * FROM staff WHERE email = $1', [email]);
             return res.rows[0];
         }
         catch(err){
-            console.log("error getting user...");
+            console.log(err);
         }
     },
     findById: async (id) => {

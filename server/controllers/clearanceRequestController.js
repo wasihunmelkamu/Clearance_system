@@ -25,6 +25,25 @@ export const displayAllRequest=async(req,res)=>{
     
     }
 
+    export const displayRequest=async(req,res)=>{
+    try {
+    const request= await Request.findForVice();
+    return res.status(200).json({ request });
+    
+    } catch (error) {
+    res.status(500).json({ message: error.message });
+    }
+    
+    }
+
+    export const displayRequestHR=async(req,res)=>{
+    try {
+      const request= await Request.findForHR();
+      return res.status(200).json({ request });
+    } catch (error) {
+      res.status(500).json({ message: error.message });
+    }
+    }
 
 export const createRequest= async(req,res)=>{
   const errors = validationResult(req);

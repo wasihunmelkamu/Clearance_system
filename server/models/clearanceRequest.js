@@ -11,14 +11,23 @@ export const Request = {
             console.log("error while fetching data...");
         }
     },
-    findAll: async () => {
+    findForVice: async () => {
         try{
-            const res = await pool.query('SELECT staff.id as staff_id,staff.fname as staff_fname, staff.sname as staff_sname, staff.lname as staff_lname, staff.email  FROM clearance_request join staff on clearance_request.staff_id = staff.id');
+            const res = await pool.query('SELECT staff.id as staff_id,staff.fname as staff_fname, staff.sname as staff_sname, staff.lname as staff_lname, staff.email  FROM clearance_request join staff on clearance_request.staff_id = staff.id where isapprovedbyvice=false');
             return res.rows;
         } catch(err){
             console.log("error while fetching data...");
         }
     },
+    findForHR: async () => {
+        try{
+            const res = await pool.query('SELECT staff.id as staff_id,staff.fname as staff_fname, staff.sname as staff_sname, staff.lname as staff_lname, staff.email  FROM clearance_request join staff on clearance_request.staff_id = staff.id where isapprovedbyHR=false');
+            return res.rows;
+        } catch(err){
+            console.log("error while fetching data...");
+        }
+    },
+
 
     createRequest:async(staff_id, created_at,dept_id,current_position,committee_involved=null,out_committee_involved=null,unfinished_project=null,reason, other_comment=null)=>{
        
