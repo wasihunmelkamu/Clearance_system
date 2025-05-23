@@ -2,6 +2,7 @@ import { login , forgot_password, password_reset, dashboared, changePass, editUs
 import { authStaff } from "../middlewares/authenticate.js";
 import { createRequest } from '../controllers/clearanceRequestController.js';
 import { requestMiddleware } from "../middlewares/validation.js";
+import upload from "../middlewares/upload.js";
 
 import express from 'express';
 const router=express.Router();
@@ -12,8 +13,8 @@ router.post('/forgot_password', forgot_password);
 router.post('/password_reset',password_reset);  
 router.get('/dashboard',authStaff,dashboared);
 router.post('/changepassword',changePass);
-router.delete('/delete/:id',deleteUser);
-router.put('/update/:id',editUser);
+router.delete('/delete/:id',upload.single('photo'), deleteUser);
+router.put('/update/:id',upload.single('photo'), editUser);
 
 
 export default router;

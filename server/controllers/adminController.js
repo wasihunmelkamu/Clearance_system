@@ -54,11 +54,11 @@ export const registerAdmin = async (req,res)=>{
     if (!errors.isEmpty()) {
         return res.status(400).json({ errors: errors.array() });
     }
-    const { username,office_name, role,password,staff_id} =req.body;
+    const { username,office_name, role,password,staff_id,office_type,location} =req.body;
     const hashsalt = await bcrypt.genSalt(10);
     const hasedpassword = await bcrypt.hash(password,hashsalt);
     await Admin.createAdmin(
-        username,office_name, role,staff_id,hasedpassword
+        username,office_name, role,staff_id,hasedpassword,office_type,location
     ) ;
 res.json("finished successfully");
 }

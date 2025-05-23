@@ -188,7 +188,7 @@ res.status(500).json({ message: error.message });
 }
 }
 
-export const deleteUser=async (req,res) => {
+export const deleteUser = async (req,res) => {
     try {
     const existing = await User.findById(req.params.id);
     if (!existing) return res.status(404).json({ message: 'Staff not found' });
@@ -197,7 +197,7 @@ export const deleteUser=async (req,res) => {
       const photoPath = path.join('uploads/photos', path.basename(existing.photo_url));
       if (fs.existsSync(photoPath)) fs.unlinkSync(photoPath);
     }
-    await User.deleteUser(req.params.id) 
+    await User.deleteUser(req.params.id); 
     return res.status(200).json({ message:"deleted successfully"});
 
     } catch (error) {

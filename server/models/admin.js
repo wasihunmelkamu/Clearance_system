@@ -24,10 +24,10 @@ export const Admin = {
             console.log("error fetching user...");
         }
     },
-    createAdmin:async(username, officename, role, staff_id, password)=>{
+    createAdmin:async(username, officename, role, staff_id, password,office_type,location=null)=>{
        
         try{
-        const res = await pool.query(`insert into admin(username, office_name, role, staff_id, password) values($1,$2,$3,$4,$5)`,[username, officename, role, staff_id, password]);
+        const res = await pool.query(`insert into admin(username, office_name, role, staff_id, password,office_type,location) values($1,$2,$3,$4,$5,$6,$7)`,[username, officename, role, staff_id, password, office_type, location]);
         }
         catch(err){
             console.log("error inserting user...");
