@@ -178,14 +178,14 @@ res.status(500).json({ message: error.message });
 }
 
 export const deleteUser=async (req,res) => {
-            try{
-                const {staffId}= req.body
-                User.deleteUser(staffId);
-                res.json({message:'deleted successfully'})
-            }
-            catch(err){
-                res.json(err.message);
-            }
+    try {
+
+    const user= await User.deleteUser(req.params.id) 
+    return res.status(200).json({ message:"deleted successfully"});
+
+    } catch (error) {
+    res.status(500).json({ message: error.message });
+    }
     
 }
 // const hashsalt = await bcrypt.genSalt(10);

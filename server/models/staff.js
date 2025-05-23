@@ -111,8 +111,8 @@ export const User = {
     deleteUser:async(id)=>{
 
         try{
-            await pool.query('delete from staff WHERE staff_id = $1', [id]);
-            console.log("deleted successfully");
+            const res=await pool.query('delete from staff WHERE id = $1', [id]);
+             res.json({message:"deleted successfully"})
         }
         catch(err){
             console.log("error deleting record ...");
