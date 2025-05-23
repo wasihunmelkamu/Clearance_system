@@ -97,6 +97,13 @@ export const User = {
         }catch(err){
             console.log(err);
         }
+    },
+    editUser:async(id)=>{
+        try{
+            const res = await pool.query(``)
+        } catch(err){
+
+        }
     }
 };
 
