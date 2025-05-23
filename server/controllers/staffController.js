@@ -180,7 +180,7 @@ res.status(500).json({ message: error.message });
 export const deleteUser=async (req,res) => {
     try {
 
-    const user= await User.deleteUser(req.params.id) 
+    await User.deleteUser(req.params.id) 
     return res.status(200).json({ message:"deleted successfully"});
 
     } catch (error) {

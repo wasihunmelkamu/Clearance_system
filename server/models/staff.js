@@ -112,10 +112,9 @@ export const User = {
 
         try{
             const res=await pool.query('delete from staff WHERE id = $1', [id]);
-             res.json({message:"deleted successfully"})
         }
         catch(err){
-            console.log("error deleting record ...");
+            console.log(err);
         }
 
     }
