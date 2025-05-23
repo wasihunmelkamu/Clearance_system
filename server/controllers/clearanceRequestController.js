@@ -58,9 +58,10 @@ export const createRequest= async(req,res)=>{
 
 
 export const updateRequestDept=async(req,res)=>{
-const {request_id, other_comment} =req.body
+const {staff_id} =req.body
+const other_comment=null
 try {
-const request = await Request.updateRequestDept(request_id, other_comment); 
+const request = await Request.updateRequestDept(staff_id, other_comment); 
 return res.status(200).json({ request });
 } catch (error) {
 res.status(500).json({ message: error.message });
@@ -69,13 +70,24 @@ res.status(500).json({ message: error.message });
 }
 
 export const updateRequestVice=async(req,res)=>{
-  const {request_id} =req.body
+  const {staff_id} =req.body
   try {
-  const request=await Request.updateRequestVice(new Date(),request_id) 
+  const request=await Request.updateRequestVice(new Date(),staff_id) 
   return res.status(200).json({ request });
   } catch (error) {
   res.status(500).json({ message: error.message });
   }
+  }
+
+  export const rejectRequest = async(req,res)=>{
+    try{
+      const {staff_id} = req.body;
+      Request.deleteRequest(staff_id); 
+      return res.status(500).json({message:"successfully deleted"});
+    } catch(err){
+      res.json({message:err.message})
+    }
+
   }
 
 // export const deleteRequest=async(req,res)=>{
