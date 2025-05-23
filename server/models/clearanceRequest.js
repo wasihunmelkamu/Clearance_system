@@ -42,7 +42,7 @@ export const Request = {
 
     updateRequestVice: async (approved_at,id) => {       
         try{
-            const res = await pool.query(`update clearance_request set isapprovedbyvice=true, status_vice='Approved' approved_at=$1 WHERE id = $2`, [approved_at, id]);
+            const res = await pool.query(`update clearance_request set isapprovedbyvice=true, status_vice='Approved', approved_at=$1 WHERE id = $2`, [approved_at, id]);
             return res.rows[0];
         }
         catch(err){
