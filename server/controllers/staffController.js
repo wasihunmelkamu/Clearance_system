@@ -4,6 +4,8 @@ import dotenv from 'dotenv'
 import jwt from 'jsonwebtoken';
 import nodemailer from 'nodemailer';
 import { validationResult } from 'express-validator';
+import fs from 'fs';
+import path from 'path';
 import crypto from 'crypto';
 
 
@@ -126,11 +128,10 @@ export const registerUser = async (req,res)=>{
         if (!errors.isEmpty()) {
             return res.status(400).json({ errors: errors.array() });
         }
-        const {fname, lname, sname, phone, address, email, is_academic, dept_id} =req.body;
+        const {fname, lname, sname, phone, address, email, is_academic, dept_id} = req.body;
         const photo_url = req.file ? `/uploads/photos/${req.file.filename}` : null;
       
-        let password = `${fname}.${sname}`;
-        password = password.toLowerCase();
+        let password = (`${fname}.${sname}`).toLowerCase();
         const hashsalt = await bcrypt.genSalt(10);
         const hasedpassword = await bcrypt.hash(password,hashsalt);
         await User.createUser(
@@ -141,6 +142,7 @@ export const registerUser = async (req,res)=>{
         res.json({message:err.message})
     }
 }
+
 
 export const dashboared= async(req,res)=>{
     res.json(req.user);
@@ -170,11 +172,17 @@ export const StaffDetail=async(req,res)=>{
 export const editUser=async(req,res)=>{
 
 const{fname,sname,lname,email,phone,address} =req.body
-const photo_url = req.file ? `/uploads/photos/${req.file.filename}` : null;
-
 try {
-const user = await User.editUser(fname,sname,lname,email,phone,address,photo_url,req.params.id) 
-return res.status(200).json({ message:"edited successfully"});
+    const existing = await User.findById(req.params.id);
+    if(existing){
+        if (req.file && existing.photo_url) {
+            const oldPath = path.join('uploads/photos', path.basename(existing.photo_url));
+            if (fs.existsSync(oldPath)) fs.unlinkSync(oldPath);
+        }
+        const photo_url = req.file ? `/uploads/photos/${req.file.filename}` : existing.photo_url;
+        const user = await User.editUser(fname,sname,lname,email,phone,address,photo_url,req.params.id) 
+        return res.status(200).json({ message:"edited successfully"});
+    }
 } catch (error) {
 res.status(500).json({ message: error.message });
 }
@@ -182,14 +190,19 @@ res.status(500).json({ message: error.message });
 
 export const deleteUser=async (req,res) => {
     try {
+    const existing = await User.findById(req.params.id);
+    if (!existing) return res.status(404).json({ message: 'Staff not found' });
 
+    if (existing.photo_url) {
+      const photoPath = path.join('uploads/photos', path.basename(existing.photo_url));
+      if (fs.existsSync(photoPath)) fs.unlinkSync(photoPath);
+    }
     await User.deleteUser(req.params.id) 
     return res.status(200).json({ message:"deleted successfully"});
 
     } catch (error) {
     res.status(500).json({ message: error.message });
-    }
-    
+    }  
 }
 // const hashsalt = await bcrypt.genSalt(10);
 // const hasedpassword = await bcrypt.hash(password,hashsalt); 
