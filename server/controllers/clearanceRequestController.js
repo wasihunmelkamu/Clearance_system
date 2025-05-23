@@ -77,19 +77,18 @@ res.status(500).json({ message: error.message });
 }
 
 export const updateRequestVice=async(req,res)=>{
-  const {staff_id} =req.body
-  try {
-  const request=await Request.updateRequestVice(new Date(),staff_id) 
-  await sendemail(req,res,staff_id);
-  return res.status(200).json({ message:"successfully Approved"});
-  } catch (error) {
-  res.status(500).json({ message: error.message });
+  let {staff_id, action, other_comment=null} =req.body
+  if(action=='approve'){
+    try {
+      const request=await Request.updateRequestVice(new Date(),staff_id) 
+      await sendemail(req,res,staff_id);
+      return res.status(200).json({ message:"successfully Approved"});
+    } catch (error) {
+      res.status(500).json({ message: error.message });
+    }
   }
-  }
-
-  export const rejectRequest = async(req,res)=>{
-    try{
-      let {staff_id, other_comment} = req.body;
+  else{
+        try{
      other_comment = other_comment || "Unfortunately no particular reason"; 
       const adminemail = await Admin.findForAdmin(req.admin.id);
       const {fname, sname , lname, email} =await User.findById(staff_id);
@@ -169,12 +168,13 @@ export const updateRequestVice=async(req,res)=>{
     catch(err){
         res.json({message:err.message});
     }
-      return res.status(500).json({message:"successfully deleted"});
+      return res.status(200).json({message:"successfully deleted"});
     } catch(err){
       res.json({message:err.message})
     }
   }
-
+}
+  
 // export const deleteRequest=async(req,res)=>{
     
 //     try {
