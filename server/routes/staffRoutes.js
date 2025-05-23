@@ -1,4 +1,4 @@
-import { login , forgot_password, password_reset, dashboared, changePass} from "../controllers/staffController.js";
+import { login , forgot_password, password_reset, dashboared, changePass, editUser, deleteUser} from "../controllers/staffController.js";
 import { authStaff } from "../middlewares/authenticate.js";
 import { createRequest } from '../controllers/clearanceRequestController.js';
 import { requestMiddleware } from "../middlewares/validation.js";
@@ -12,5 +12,8 @@ router.post('/forgot_password', forgot_password);
 router.post('/password_reset',password_reset);  
 router.get('/dashboard',authStaff,dashboared);
 router.post('/changepassword',changePass);
+router.delete('/delete/:id',deleteUser);
+router.put('/update/:id',editUser);
+
 
 export default router;

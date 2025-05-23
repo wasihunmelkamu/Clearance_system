@@ -6,7 +6,7 @@ export const User = {
         findAll: async () => {
         
         try{
-            const res = await pool.query('SELECT id, fname, sname, lname,email,phone FROM staff');
+            const res = await pool.query('SELECT id, fname, sname, lname,email,phone,address FROM staff');
             return res.rows;
         }
         catch(err){
@@ -98,12 +98,26 @@ export const User = {
             console.log(err);
         }
     },
-    editUser:async(id)=>{
+    editUser:async(fname,sname,lname,email,phone,address,id)=>{
         try{
-            const res = await pool.query(``)
-        } catch(err){
-
+            const res = await pool.query('update staff set fname=$1, lname=$2, sname=$3, email=$4, phone=$5, address=$6 where id=$7',[fname,sname,lname,email,phone,address,id])
+            return res.rows[0];
         }
+        catch(err){
+            console.log("error updating record ...");
+        }
+    },
+
+    deleteUser:async(id)=>{
+
+        try{
+            await pool.query('delete from staff WHERE staff_id = $1', [id]);
+            console.log("deleted successfully");
+        }
+        catch(err){
+            console.log("error deleting record ...");
+        }
+
     }
 };
 

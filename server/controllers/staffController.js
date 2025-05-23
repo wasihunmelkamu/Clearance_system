@@ -158,14 +158,36 @@ export const allStaff=async(req,res)=>{
 export const StaffDetail=async(req,res)=>{
     
     try {
-       const staff=await User.findById(req.params.id);
+       const staff = await User.findById(req.params.id);
        res.status(200).json(staff)
     } catch (err) {
       res.json({message:err.message})
     }
 }
 
+export const editUser=async(req,res)=>{
 
+const{fname,sname,lname,email,phone,address} =req.body
+
+try {
+const user = await User.editUser(fname,sname,lname,email,phone,address,req.params.id) 
+return res.status(200).json({ user:user});
+} catch (error) {
+res.status(500).json({ message: error.message });
+}
+}
+
+export const deleteUser=async (req,res) => {
+            try{
+                const {staffId}= req.body
+                User.deleteUser(staffId);
+                res.json({message:'deleted successfully'})
+            }
+            catch(err){
+                res.json(err.message);
+            }
+    
+}
 // const hashsalt = await bcrypt.genSalt(10);
 // const hasedpassword = await bcrypt.hash(password,hashsalt); 
 // console.log(hasedpassword);

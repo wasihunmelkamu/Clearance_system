@@ -62,3 +62,5 @@ export const registerAdmin = async (req,res)=>{
     ) ;
 res.json("finished successfully");
 }
+
+
