@@ -5,7 +5,7 @@ export const Request = {
    findByDept: async (deptId) => {
         
         try{
-            const res = await pool.query('SELECT cr.staff_id, s.fname as staff_fname, s.lname as staff_lname, s.sname as staff_sname, s.email, cr.current_position, cr.unfinished_projects, cr.reason, cr.created_at, d.name as dept_name FROM clearance_request cr join staff s on cr.staff_id = s.id join department d on d.id = cr.dept_id WHERE cr.dept_id = $1 and isapprovedbydept=false', [deptId]);
+            const res = await pool.query('SELECT cr.staff_id,cr.status, s.fname as staff_fname, s.lname as staff_lname, s.sname as staff_sname, s.email, cr.current_position, cr.unfinished_projects, cr.reason, cr.created_at, d.name as dept_name FROM clearance_request cr join staff s on cr.staff_id = s.id join department d on d.id = cr.dept_id WHERE cr.dept_id = $1 and isapprovedbydept=false', [deptId]);
             return res.rows;
         } catch(err){
             console.log(err);
@@ -13,7 +13,7 @@ export const Request = {
     },
     findForVice: async () => {
         try{
-            const res = await pool.query('SELECT cr.staff_id as staff_id,cr.status, s.fname as staff_fname, s.sname as staff_sname, s.lname as staff_lname, s.email cr.created_at, d.name as dept_name FROM clearance_request cr join staff s on cr.staff_id = s.id join department d on d.id = cr.dept_id where isapprovedbyvice=false and isapprovedbydept=true');
+            const res = await pool.query('SELECT cr.staff_id as staff_id, s.fname as staff_fname, s.sname as staff_sname, s.lname as staff_lname, s.email cr.created_at, d.name as dept_name FROM clearance_request cr join staff s on cr.staff_id = s.id join department d on d.id = cr.dept_id where isapprovedbyvice=false and isapprovedbydept=true');
             return res.rows;
         } catch(err){
             console.log(err);
