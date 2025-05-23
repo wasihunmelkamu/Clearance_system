@@ -3,15 +3,17 @@ import { login, dashboard, registerAdmin} from '../controllers/adminController.j
 import { registerAdminMiddleware, registerUserMiddleware } from '../middlewares/validation.js';
 import { allStaff, registerUser, StaffDetail } from '../controllers/staffController.js';
 import { department } from '../controllers/dashboardController.js';
+import upload from '../middlewares/upload.js';
 
 const router=express.Router();
 router.post('/create',registerAdminMiddleware,registerAdmin);
 router.post('/login', login);
-router.post('/register',registerUserMiddleware,registerUser);
+router.post('/register',registerUserMiddleware, upload.single('photo') , registerUser);
 router.get('/dashboard', dashboard);
 router.get('/department',department);
 router.get('/allstaffs',allStaff)
 router.get('/allstaffs/:id',StaffDetail)
+
 
 
 export default router;

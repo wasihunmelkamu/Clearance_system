@@ -127,12 +127,14 @@ export const registerUser = async (req,res)=>{
             return res.status(400).json({ errors: errors.array() });
         }
         const {fname, lname, sname, phone, address, email, is_academic, dept_id} =req.body;
+        const photo_url = req.file ? `/uploads/photos/${req.file.filename}` : null;
+      
         let password = `${fname}.${sname}`;
         password = password.toLowerCase();
         const hashsalt = await bcrypt.genSalt(10);
         const hasedpassword = await bcrypt.hash(password,hashsalt);
         await User.createUser(
-            fname, sname, lname, email, hasedpassword, phone, address, is_academic, dept_id
+            fname, sname, lname, email, hasedpassword, phone, address, is_academic, dept_id,photo_url
         ) ;
         res.json("finished successfully");
     } catch(err){
@@ -168,10 +170,11 @@ export const StaffDetail=async(req,res)=>{
 export const editUser=async(req,res)=>{
 
 const{fname,sname,lname,email,phone,address} =req.body
+const photo_url = req.file ? `/uploads/photos/${req.file.filename}` : null;
 
 try {
-const user = await User.editUser(fname,sname,lname,email,phone,address,req.params.id) 
-return res.status(200).json({ user:user});
+const user = await User.editUser(fname,sname,lname,email,phone,address,photo_url,req.params.id) 
+return res.status(200).json({ message:"edited successfully"});
 } catch (error) {
 res.status(500).json({ message: error.message });
 }

@@ -10,10 +10,17 @@ import recordRoute from './routes/recordRoute.js';
 import statusRoute from './routes/statusRoute.js';
 import clearedRoute from './routes/clearedStaffRoute.js';
 import request from './routes/clearanceRequestRoute.js';
-import helmet from 'helmet'
+import helmet from 'helmet';
+import path from 'path';
+import { fileURLToPath } from 'url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+const app = express();
+app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
 dotenv.config();
-const app = express();
 app.use(express.json());
 app.use(cookieParser());
 app.use(cors({credentials:true}
