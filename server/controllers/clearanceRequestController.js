@@ -2,6 +2,13 @@ import { validationResult } from "express-validator";
 import { Admin } from "../models/admin.js";
 import { Request} from "../models/clearanceRequest.js";
 import { clearedStaff } from "../models/clearedStaff.js";
+import nodemailer from 'nodemailer';
+import { User } from "../models/staff.js";
+     
+const transporter = nodemailer.createTransport({
+          service:'Gmail',
+          auth:{user:process.env.AUTH_USER,pass:process.env.AUTH_PASS}
+      });
 
 export const displayRequestByDept = async(req,res)=>{
 
@@ -59,10 +66,10 @@ export const createRequest= async(req,res)=>{
 
 export const updateRequestDept=async(req,res)=>{
 const {staff_id} =req.body
-const other_comment=null
 try {
-const request = await Request.updateRequestDept(staff_id, other_comment); 
-return res.status(200).json({ request });
+await Request.updateRequestDept(staff_id); 
+ await sendemail(req,res,staff_id);
+return res.status(200).json({message: "successfully updated" });
 } catch (error) {
 res.status(500).json({ message: error.message });
 }
@@ -73,7 +80,8 @@ export const updateRequestVice=async(req,res)=>{
   const {staff_id} =req.body
   try {
   const request=await Request.updateRequestVice(new Date(),staff_id) 
-  return res.status(200).json({ request });
+  await sendemail(req,res,staff_id);
+  return res.status(200).json({ message:"successfully Approved"});
   } catch (error) {
   res.status(500).json({ message: error.message });
   }
@@ -81,13 +89,90 @@ export const updateRequestVice=async(req,res)=>{
 
   export const rejectRequest = async(req,res)=>{
     try{
-      const {staff_id} = req.body;
-      Request.deleteRequest(staff_id); 
+      let {staff_id, other_comment} = req.body;
+     other_comment = other_comment || "Unfortunately no particular reason"; 
+      const adminemail = await Admin.findForAdmin(req.admin.id);
+      const {fname, sname , lname, email} =await User.findById(staff_id);
+          const Link = `http://localhost:${process.env.PORT}/login`;
+          console.log(req.admin);
+          console.log(adminemail);
+    try{
+        await transporter.sendMail({
+            from:process.env.AUTH_USER,
+            to:email,
+            subject:"Update on your Clearance Request",
+            html:`<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      color: #333;
+    }
+    .container {
+      padding: 20px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      max-width: 600px;
+      margin: auto;
+    }
+    .footer {
+      margin-top: 20px;
+      font-size: 0.9em;
+      color: #555;
+    }
+    a {
+      color: #1a73e8;
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <p>Dear ${fname} ${lname} ${sname},</p>
+
+    <p>I hope this message finds you well.</p>
+
+    <p>
+      After reviewing your clearance application and associated records, I regret to inform you that your request for clearance from the <strong>[Department Name]</strong> cannot be approved at this time.
+    </p>
+
+    <p><strong>Reason:</strong> ${other_comment}</p>
+
+    <p>
+      We advise you to address the noted issue(s) as soon as possible and reinitiate the clearance process once the matter has been resolved. Should you have any questions or require further clarification, please do not hesitate to contact the department office.
+    </p>
+
+    <p class="footer">
+      <strong>Contact us:</strong><br>
+      Location: ${req.admin.location}<br>
+      Email: <a href="mailto:${adminemail.email}">${adminemail.email}</a>
+    </p>
+
+    <p class="footer">
+      For more information, please visit our 
+      <a href="${Link}" target="_blank">clearance portal</a>.
+    </p>
+
+    <p>Sincerely,<br>
+</p>
+  </div>
+</body>
+</html>
+`
+      });
+      }
+    catch(err){
+        res.json({message:err.message});
+    }
       return res.status(500).json({message:"successfully deleted"});
     } catch(err){
       res.json({message:err.message})
     }
-
   }
 
 // export const deleteRequest=async(req,res)=>{
@@ -102,3 +187,85 @@ export const updateRequestVice=async(req,res)=>{
 //     }
     
 //     }
+
+
+async function sendemail (req,res,staff_id){
+      const adminemail = await Admin.findForAdmin(req.admin.id);
+      const {fname, sname , lname, email} =await User.findById(staff_id);
+      const Link = `http://localhost:${process.env.PORT}/login`;
+      const {dept_name} = await Admin.findForRequest(req.admin.id);
+
+   try{
+        await transporter.sendMail({
+            from:process.env.AUTH_USER,
+            to:email,
+            subject:"Update on your Clearance Request",
+            html:`<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      color: #333;
+    }
+    .container {
+      padding: 20px;
+      border: 1px solid #c8e6c9;
+      border-radius: 8px;
+      background-color: #e8f5e9;
+      max-width: 600px;
+      margin: auto;
+    }
+    .footer {
+      margin-top: 20px;
+      font-size: 0.9em;
+      color: #555;
+    }
+    a {
+      color: #2e7d32;
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <p>Dear ${fname} ${lname} ${sname},</p>
+
+    <p>I hope this message finds you well.</p>
+
+    <p>
+      I am pleased to inform you that your request for clearance from the 
+      <strong>${dept_name}</strong> has been <strong>approved</strong> after a thorough review of your records and application.
+    </p>
+
+    <p>
+      You may now proceed with the next steps in administrative process. If there are any remaining steps or documents to be submitted at the institutional level, please ensure they are completed promptly.
+    </p>
+
+    <p class="footer">
+      <strong>Contact us:</strong><br>
+      Location: ${req.admin.location}<br>
+      Email: <a href="mailto:${adminemail.email}">${adminemail.email}</a>
+    </p>
+
+    <p class="footer">
+      For further information on your clearance confirmation, please visit our 
+      <a href="${Link}" target="_blank">clearance portal</a>.
+    </p>
+
+    <p>Sincerely,<br>
+    Head of Department</p>
+  </div>
+</body>
+</html>
+`
+        }); 
+      }
+    catch(err){
+        res.json({message:err.message});
+    }
+}

@@ -28,7 +28,7 @@ export const User = {
         try{
             const res = await pool.query('SELECT s.fname,s.sname,s.lname,s.email,s.phone,s.address,s.is_academic,d.name FROM staff s join department d on s.dept_id=d.id WHERE s.id = $1', [id]);
             return res.rows[0];
-        }
+    }
         catch(err){
             console.log(err);
         }

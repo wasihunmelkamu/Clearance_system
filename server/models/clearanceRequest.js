@@ -13,7 +13,7 @@ export const Request = {
     },
     findForVice: async () => {
         try{
-            const res = await pool.query('SELECT cr.staff_id as staff_id, s.fname as staff_fname, s.sname as staff_sname, s.lname as staff_lname, s.email cr.created_at, d.name as dept_name FROM clearance_request cr join staff s on cr.staff_id = s.id join department d on d.id = cr.dept_id where isapprovedbyvice=false and isapprovedbydept=true');
+            const res = await pool.query(`SELECT cr.staff_id as staff_id, s.fname as staff_fname, s.sname as staff_sname, s.lname as staff_lname, s.email cr.created_at, d.name as dept_name FROM clearance_request cr join staff s on cr.staff_id = s.id join department d on d.id = cr.dept_id where isapprovedbyvice=false and isapprovedbydept=true and status='Approved'`);
             return res.rows;
         } catch(err){
             console.log(err);
@@ -50,10 +50,10 @@ export const Request = {
         }
     },
     
-    updateRequestDept: async (id,status,other_comment=null) => {
+    updateRequestDept: async (id) => {
         
         try{
-            const res = await pool.query(`update clearance_request set isapprovedbydept=true, other_comments = $1, status = $2 WHERE id = $3`, [other_comment, status, id]);
+            const res = await pool.query(`update clearance_request set isapprovedbydept=true,  status = 'Approved' WHERE id = $1`, [id]);
             return res.rows[0];
         }
         catch(err){
