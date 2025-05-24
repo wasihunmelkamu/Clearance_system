@@ -137,7 +137,7 @@ export const updateRequestVice=async(req,res)=>{
     <p>I hope this message finds you well.</p>
 
     <p>
-      After reviewing your clearance application and associated records, I regret to inform you that your request for clearance from the <strong>[Department Name]</strong> cannot be approved at this time.
+      After reviewing your clearance application and associated records, I regret to inform you that your request for clearance from the <strong>${dept_name}</strong> cannot be approved at this time.
     </p>
 
     <p><strong>Reason:</strong> ${other_comment}</p>
