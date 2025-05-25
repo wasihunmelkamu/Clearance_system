@@ -108,7 +108,9 @@ res.json({message:"Done working..."});
 
 export const changePass= async(req,res)=>{
     const {oldPassword, newPassword, confirmPassword}=req.body; 
-    if(!(await bcrypt.compare(oldPassword,req.user.password))){
+    console.log(req.user);
+    const {password} = await User.fetchPassword(req.user.id);
+    if(!(await bcrypt.compare(oldPassword,password))){
       return res.json({message:"Wrong old Password"});
     }
 

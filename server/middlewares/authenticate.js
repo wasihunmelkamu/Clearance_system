@@ -26,7 +26,7 @@ catch(err){
 }
 }
 
-export const authAdmin= async (req,res,next)=>{
+export const authAdmin= async (req,res,next )=>{
   
   try{
     const cookie = req.cookies.authenticate;

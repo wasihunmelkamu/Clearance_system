@@ -117,6 +117,14 @@ export const User = {
             console.log(err);
         }
 
+    },
+    fetchPassword:async(id)=>{
+        try{
+            const res = await pool.query('select password from staff where id = $1 ',[id])
+            return res.rows[0];
+        }catch(err){
+            console.log(err);
+        }
     }
 };
 
