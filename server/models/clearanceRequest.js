@@ -62,7 +62,7 @@ export const Request = {
     },
       rejectRequest: async (id,status_name,approvedby,action, other_comments=null) => {
         try{
-            const res = await pool.query(`update clearance_request set ${approvedby}=true,  ${status_name} =$1 other_comments=$2 WHERE staff_id = $3`, [action, other_comments,id]);
+            const res = await pool.query(`update clearance_request set ${approvedby}=true,  ${status_name} =$1, other_comments=$2 WHERE staff_id = $3`, [action, other_comments,id]);
             return res.rows[0];
         }
         catch(err){

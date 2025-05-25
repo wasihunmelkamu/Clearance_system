@@ -119,7 +119,8 @@ catch (error) {
       res.status(500).json({ message: error.message });}
     }
   else{
-      await reject(req,res, staff_id, 'status_vice','isapprovedbyvice','reject',other_comment);
+    await reject(req,res, staff_id, 'status_vice','isapprovedbyvice','Rejected',other_comment);
+}
 }
 
 async function reject(req, res,staff_id,status, approvedby, action, other_comment){
@@ -203,13 +204,10 @@ async function reject(req, res,staff_id,status, approvedby, action, other_commen
     catch(err){
         res.json({message:err.message});
     }
-      return res.status(200).json({message:"successfully deleted"});
     } catch(err){
       res.json({message:err.message})
     }
   }
-}
-  
 // export const deleteRequest=async(req,res)=>{
     
 //     try {
