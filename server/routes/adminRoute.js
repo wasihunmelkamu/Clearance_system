@@ -11,8 +11,8 @@ router.post('/login', login);
 router.post('/register',upload.single('photo') , registerUserMiddleware, registerUser);
 router.get('/dashboard', dashboard);
 router.get('/department',department);
-router.get('/allstaffs',allStaff)
-router.get('/allstaffs/:id',StaffDetail)
+router.get('/allstaffs',allStaff);
+router.get('/allstaffs/:id',StaffDetail);
 
 
 

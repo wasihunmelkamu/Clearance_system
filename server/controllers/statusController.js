@@ -36,8 +36,9 @@ export const displayStaff=async(req,res)=>
 export const displayAll=async(req,res)=>{ 
         try {
             const status= await Status.findByAll();
-            if(!status) return res.status(200).json({message:"No status found yet.."})
-            res.json({status:status});
+            if(!status) return res.status(200).json({message:"No status found yet.."});
+            const admin = await Admin.adminInfo(req.admin.id);  
+            res.json({status:status, admin});
           
         } catch (error) {
             res.status(401).json({message:"error while fetching data"})
@@ -124,6 +125,7 @@ export const createStatus=async(req,res)=>{
       });
        try {
        const updatedResponse = await Promise.all(promises);
+       const admin = await Admin.adminInfo(req.admin.id);  
         res.status(200).json({ data: updatedResponse });
 
         }catch(err){

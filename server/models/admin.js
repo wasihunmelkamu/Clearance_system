@@ -82,6 +82,15 @@ findForAdmin: async(id)=>{
     } catch(err){
 
     }
+},
+
+adminInfo: async(id)=>{
+    try{
+        const admin = await pool.query(`select s.fname, s.lname, s.sname, role from admin join staff s on admin.staff_id = s.id where admin.id=$1`,[id])
+        return admin.rows[0];   
+    } catch(err){
+
+    }
 }
 
 };
