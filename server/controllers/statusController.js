@@ -47,8 +47,8 @@ export const displayAll=async(req,res)=>{
     }
 
 export const createStatus=async(req,res)=>{
-    const {staffId} = req.body;
-    const staff= await User.findById(staffId);
+    const {staff_id} = req.body;
+    const staff= await User.findById(staff_id);
     const admins =  await Admin.findByRole('office');
     let rows=[];
         try {
@@ -63,8 +63,8 @@ export const createStatus=async(req,res)=>{
                     rows.push(row);
                 }
             }
-            const record = await Status.createStatus(rows);
-            res.json({record:record})
+            await Status.createStatus(rows);
+            res.json({message:"created successfully"})  
         } catch (error) {
             res.status(401).json({message:"error while creating data"})   
         }

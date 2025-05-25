@@ -4,6 +4,7 @@ import { Request} from "../models/clearanceRequest.js";
 import { clearedStaff } from "../models/clearedStaff.js";
 import nodemailer from 'nodemailer';
 import { User } from "../models/staff.js";
+import {createStatus} from "../controllers/statusController.js";
      
 const transporter = nodemailer.createTransport({
           service:'Gmail',
@@ -81,6 +82,7 @@ export const updateRequestVice=async(req,res)=>{
   if(action=='approve'){
     try {
       const request=await Request.updateRequestVice(new Date(),staff_id) 
+      await createStatus(req,res);
       await sendemail(req,res,staff_id);
       return res.status(200).json({ message:"successfully Approved"});
     } catch (error) {
