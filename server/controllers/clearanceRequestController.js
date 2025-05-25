@@ -68,15 +68,20 @@ export const createRequest= async(req,res)=>{
 
 
 export const updateRequestDept=async(req,res)=>{
-const {staff_id} =req.body
-try {
-await Request.updateRequestDept(staff_id); 
- await sendemail(req,res,staff_id);
-return res.status(200).json({message: "successfully updated" });
-} catch (error) {
-res.status(500).json({ message: error.message });
-}
+const {staff_id, action, other_comment=null} =req.body
+if(action=='approve'){
 
+  try {
+    await Request.updateRequestDept(staff_id); 
+    await sendemail(req,res,staff_id);
+    return res.status(200).json({message: "successfully updated" });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  } 
+}
+else{
+  await reject(req, res, staff_id, 'status','isapprovedbydept','reject',other_comment);
+}
 }
 
 export const updateRequestVice=async(req,res)=>{
@@ -111,17 +116,17 @@ catch (error) {
       res.status(500).json({ message: error.message });}
     }
   else{
-      await reject(req,res);
+      await reject(req,res, staff_id, 'status_vice','isapprovedbyvice','reject',other_comment);
 }
 
-async function reject(req, res){
+async function reject(req, res,staff_id,status, approvedby, action, other_comment){
     try{
      other_comment = other_comment || "Unfortunately no particular reason"; 
       const adminemail = await Admin.findForAdmin(req.admin.id);
-      const {fname, sname , lname, email} =await User.findById(staff_id);
+      const {fname, lname, sname, email} =await User.findById(staff_id);
+      await Request.rejectRequest(staff_id,status, approvedby, action, other_comment);
+      const {dept_name} = await Admin.findForRequest(req.admin.id);
           const Link = `http://localhost:${process.env.PORT}/login`;
-          console.log(req.admin);
-          console.log(adminemail);
     try{
         await transporter.sendMail({
             from:process.env.AUTH_USER,
