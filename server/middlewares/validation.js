@@ -2,7 +2,7 @@ import {body} from 'express-validator';
 
 export const registerUserMiddleware = [
     body('email').isEmail().withMessage('Must be a valid email'),
-    body('phone').optional({nullable:true}).isMobilePhone().withMessage('Enter avalid Phone number'),
+    body('phone').optional({nullable:true}).isMobilePhone().withMessage('Enter a valid Phone number'),
     body('fname').isLength({ min: 2 }).withMessage('first name must be at least 1 characters long'),  
     body('sname').isLength({ min: 2 }).withMessage('middle name must be at least 1 characters long'),  
     body('lname').isLength({ min: 2 }).withMessage('last name must be at least 1 characters long'),  

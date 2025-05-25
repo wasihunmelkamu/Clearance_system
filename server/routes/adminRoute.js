@@ -8,7 +8,7 @@ import upload from '../middlewares/upload.js';
 const router=express.Router();
 router.post('/create',registerAdminMiddleware,registerAdmin);
 router.post('/login', login);
-router.post('/register',registerUserMiddleware, registerUser);
+router.post('/register',upload.single('photo') , registerUserMiddleware, registerUser);
 router.get('/dashboard', dashboard);
 router.get('/department',department);
 router.get('/allstaffs',allStaff)
