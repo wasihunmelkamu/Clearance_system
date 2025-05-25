@@ -59,7 +59,8 @@ export const createStatus=async(req,res)=>{
                 const officeTypeCheck = isAcademic ? admin.office_type !== 'staff_only' : admin.office_type !== 'academic_only';
                             
                 if (officeTypeCheck) {
-                    const status = (await Record.findIdRecord(admin.id, staff.id)).length ? 'pending' : 'completed';                    const row = [status, staff.id, admin.id];
+                    const status = (await Record.findIdRecord(admin.id, staff.id)).length ? 'pending' : 'completed';                    
+                    const row = [status, staff.id, admin.id];
                     rows.push(row);
                 }
             }

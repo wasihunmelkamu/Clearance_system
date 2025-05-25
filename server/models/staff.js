@@ -6,7 +6,7 @@ export const User = {
         findAll: async () => {
         
         try{
-            const res = await pool.query('SELECT id, fname, sname, lname,email,phone,address FROM staff');
+            const res = await pool.query('SELECT id, fname, sname, lname,email,phone,address,photo_url FROM staff');
             return res.rows;
         }
         catch(err){

@@ -36,6 +36,9 @@ export const login =async(req,res,next)=>{
             case 'office':
                 res.status(200).json({ role: 'office' });
                 break;
+            case 'dept':
+                res.status(200).json({ role: 'dept' });
+                break;
             default:
                 res.status(403).json({ role: 'forbidden' }); 
           }

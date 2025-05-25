@@ -42,7 +42,7 @@ export const Request = {
 
     updateRequestVice: async (approved_at,id) => {       
         try{
-            const res = await pool.query(`update clearance_request set isapprovedbyvice=true, status_vice='Approved', approved_at=$1 WHERE id = $2`, [approved_at, id]);
+            const res = await pool.query(`update clearance_request set isapprovedbyvice=true, status_vice='Approved', approved_at=$1 WHERE staff_id = $2`, [approved_at, id]);
             return res.rows[0];
         }
         catch(err){
@@ -53,7 +53,16 @@ export const Request = {
     updateRequestDept: async (id) => {
         
         try{
-            const res = await pool.query(`update clearance_request set isapprovedbydept=true,  status = 'Approved' WHERE id = $1`, [id]);
+            const res = await pool.query(`update clearance_request set isapprovedbydept=true,  status = 'Approved' WHERE staff_id = $1`, [id]);
+            return res.rows[0];
+        }
+        catch(err){
+            console.log(err);
+        }
+    },
+      rejectRequest: async (id,status_name,approvedby,action) => {
+        try{
+            const res = await pool.query(`update clearance_request set ${approvedby}=true,  ${status_name} =$1 WHERE staff_id = $2`, [action,id]);
             return res.rows[0];
         }
         catch(err){

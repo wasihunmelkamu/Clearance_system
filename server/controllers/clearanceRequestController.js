@@ -5,6 +5,8 @@ import { clearedStaff } from "../models/clearedStaff.js";
 import nodemailer from 'nodemailer';
 import { User } from "../models/staff.js";
 import {createStatus} from "../controllers/statusController.js";
+import { Record } from "../models/record.js";
+import { Status } from "../models/status.js";
      
 const transporter = nodemailer.createTransport({
           service:'Gmail',
@@ -82,15 +84,38 @@ export const updateRequestVice=async(req,res)=>{
   if(action=='approve'){
     try {
       const request=await Request.updateRequestVice(new Date(),staff_id) 
-      await createStatus(req,res);
+      const staff= await User.findById(staff_id);
+          const admins =  await Admin.findByRole('office');
+          let rows=[];
+              try {
+                  const rows = [];
+      
+                  for (const admin of admins) {
+                      const isAcademic = staff.is_academic;
+                      const officeTypeCheck = isAcademic ? admin.office_type !== 'staff_only' : admin.office_type !== 'academic_only';
+                                  
+                      if (officeTypeCheck) {
+                          const status = (await Record.findIdRecord(admin.id, staff.id)).length ? 'pending' : 'completed';                    
+                          const row = [status, staff.id, admin.id];
+                          rows.push(row);
+                      }
+                  }
+                  await Status.createStatus(rows);
       await sendemail(req,res,staff_id);
       return res.status(200).json({ message:"successfully Approved"});
     } catch (error) {
       res.status(500).json({ message: error.message });
     }
   }
+catch (error) {
+      res.status(500).json({ message: error.message });}
+    }
   else{
-        try{
+      await reject(req,res);
+}
+
+async function reject(req, res){
+    try{
      other_comment = other_comment || "Unfortunately no particular reason"; 
       const adminemail = await Admin.findForAdmin(req.admin.id);
       const {fname, sname , lname, email} =await User.findById(staff_id);
