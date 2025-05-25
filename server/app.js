@@ -31,7 +31,7 @@ app.use(
     contentSecurityPolicy: false,
   })
 );
-app.use('/record',[authAdmin,authorize(['office','HR'])],recordRoute);
+app.use('/record',[authAdmin,authorize(['office','HR','dept'])],recordRoute);
 app.use('/status/admin',[authAdmin,authorize(['HR'])],statusRoute);
 app.use('/request/admin',[authAdmin,authorize(['Vice','dept','HR'])],request);
 app.use('/status',authStaff,statusRoute);

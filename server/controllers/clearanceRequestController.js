@@ -51,7 +51,7 @@ export const createRequest= async(req,res)=>{
   if (!errors.isEmpty()) {
       return res.status(400).json({ errors: errors.array() });
   }
-    const{id, dept_id} = req.user
+  const{id, dept_id} = req.user
     const {position,universityCommittees,committees,unfinishedWork,reason, other_comment} = req.body 
     const committee = Object.entries(committees)
   .filter(([key, value]) => value === true)
@@ -68,9 +68,7 @@ export const createRequest= async(req,res)=>{
 
 
 export const updateRequestDept=async(req,res)=>{
-const {staff_id, action, other_comment=null} =req.body
-if(action=='approve'){
-
+const {staff_id, status} =req.body
   try {
     await Request.updateRequestDept(staff_id); 
     await sendemail(req,res,staff_id);
@@ -79,9 +77,15 @@ if(action=='approve'){
     res.status(500).json({ message: error.message });
   } 
 }
-else{
-  await reject(req, res, staff_id, 'status','isapprovedbydept','reject',other_comment);
-}
+
+export const rejectRequestDept=async(req,res)=>{
+const {staff_id, status, other_comment=null} =req.body
+  try {
+    await reject(req,res, staff_id, 'status','isapprovedbydept','Rejected',other_comment);
+    return res.status(200).json({message: "successfully Rejected" });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  } 
 }
 
 export const updateRequestVice=async(req,res)=>{
@@ -94,7 +98,6 @@ export const updateRequestVice=async(req,res)=>{
           let rows=[];
               try {
                   const rows = [];
-      
                   for (const admin of admins) {
                       const isAcademic = staff.is_academic;
                       const officeTypeCheck = isAcademic ? admin.office_type !== 'staff_only' : admin.office_type !== 'academic_only';

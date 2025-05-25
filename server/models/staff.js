@@ -26,7 +26,7 @@ export const User = {
     findById: async (id) => {
         
         try{
-            const res = await pool.query('SELECT s.id, s.fname,s.sname,s.lname,s.email,s.phone,s.address,s.is_academic,d.name, s.photo_url FROM staff s join department d on s.dept_id=d.id WHERE s.id = $1', [id]);
+            const res = await pool.query('SELECT s.id, s.fname,s.sname,s.lname,s.email,s.phone,s.address,s.is_academic,d.name, dept_id, s.photo_url FROM staff s join department d on s.dept_id=d.id WHERE s.id = $1', [id]);
             return res.rows[0];
     }
         catch(err){
