@@ -15,6 +15,7 @@ router.get('/dashboard',authStaff,dashboared);
 router.post('/changepassword',changePass);
 router.delete('/delete/:id',upload.single('photo'), deleteUser);
 router.put('/update/:id',upload.single('photo'), editUser);
+router.get('/detail/:id',StaffDetail);
 
 
 export default router;

@@ -113,7 +113,7 @@ export const createStatus=async(req,res)=>{
     }
 
     export const displayForIn = async(req, res)=>{
-            const response = await Status.findById(req.params.id);  
+            const response = await Status.findById(req.params.id);      
            const promises = response.map(async (data) => {
         const rec = await Record.findIdRecord(data.admin_id, data.staff_id);
          if (rec.length > 0) {
@@ -129,6 +129,6 @@ export const createStatus=async(req,res)=>{
         res.status(200).json({ data: updatedResponse });
 
         }catch(err){
-            res.status(500).json({message:"unsuccessfull...please try again"})
+            res.status(500).json({message:err.message})
         }
     }
