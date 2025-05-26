@@ -124,7 +124,6 @@ export const createStatus=async(req,res)=>{
       });
        try {
        const updatedResponse = await Promise.all(promises);
-       const admin = await Admin.adminInfo(req.admin.id);  
         res.status(200).json({ data: updatedResponse });
 
         }catch(err){
