@@ -36,8 +36,9 @@ export const displayStaff=async(req,res)=>
 export const displayAll=async(req,res)=>{ 
         try {
             const status= await Status.findByAll();
-            if(!status) return res.status(200).json({message:"No status found yet.."})
-            res.json({status:status});
+            if(!status) return res.status(200).json({message:"No status found yet.."});
+            const admin = await Admin.adminInfo(req.admin.id);  
+            res.json({status:status, admin});
           
         } catch (error) {
             res.status(401).json({message:"error while fetching data"})
@@ -47,8 +48,8 @@ export const displayAll=async(req,res)=>{
     }
 
 export const createStatus=async(req,res)=>{
-    const {staffId} = req.body;
-    const staff= await User.findById(staffId);
+    const {staff_id} = req.body;
+    const staff= await User.findById(staff_id);
     const admins =  await Admin.findByRole('office');
     let rows=[];
         try {
@@ -59,12 +60,13 @@ export const createStatus=async(req,res)=>{
                 const officeTypeCheck = isAcademic ? admin.office_type !== 'staff_only' : admin.office_type !== 'academic_only';
                             
                 if (officeTypeCheck) {
-                    const status = (await Record.findIdRecord(admin.id, staff.id)).length ? 'pending' : 'completed';                    const row = [status, staff.id, admin.id];
+                    const status = (await Record.findIdRecord(admin.id, staff.id)).length ? 'pending' : 'completed';                    
+                    const row = [status, staff.id, admin.id];
                     rows.push(row);
                 }
             }
-            const record = await Status.createStatus(rows);
-            res.json({record:record})
+            await Status.createStatus(rows);
+            res.json({message:"created successfully"})  
         } catch (error) {
             res.status(401).json({message:"error while creating data"})   
         }
@@ -111,7 +113,7 @@ export const createStatus=async(req,res)=>{
     }
 
     export const displayForIn = async(req, res)=>{
-            const response = await Status.findById(req.params.id);  
+            const response = await Status.findById(req.params.id);      
            const promises = response.map(async (data) => {
         const rec = await Record.findIdRecord(data.admin_id, data.staff_id);
          if (rec.length > 0) {
@@ -123,9 +125,10 @@ export const createStatus=async(req,res)=>{
       });
        try {
        const updatedResponse = await Promise.all(promises);
+       const admin = await Admin.adminInfo(req.admin.id);  
         res.status(200).json({ data: updatedResponse });
 
         }catch(err){
-            res.status(500).json({message:"unsuccessfull...please try again"})
+            res.status(500).json({message:err.message})
         }
     }

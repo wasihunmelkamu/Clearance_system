@@ -10,12 +10,20 @@ import recordRoute from './routes/recordRoute.js';
 import statusRoute from './routes/statusRoute.js';
 import clearedRoute from './routes/clearedStaffRoute.js';
 import request from './routes/clearanceRequestRoute.js';
-import helmet from 'helmet'
+import helmet from 'helmet';
+import path from 'path';
+import { fileURLToPath } from 'url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+const app = express();
+app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
 dotenv.config();
-const app = express();
 app.use(express.json());
 app.use(cookieParser());
+app.use(express.urlencoded({extended:true}));
 app.use(cors({credentials:true}
 ));
 app.use(
@@ -23,7 +31,7 @@ app.use(
     contentSecurityPolicy: false,
   })
 );
-app.use('/record',[authAdmin,authorize(['office','HR'])],recordRoute);
+app.use('/record',[authAdmin,authorize(['office','HR','dept'])],recordRoute);
 app.use('/status/admin',[authAdmin,authorize(['HR'])],statusRoute);
 app.use('/request/admin',[authAdmin,authorize(['Vice','dept','HR'])],request);
 app.use('/status',authStaff,statusRoute);

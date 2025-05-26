@@ -26,7 +26,7 @@ catch(err){
 }
 }
 
-export const authAdmin= async (req,res,next)=>{
+export const authAdmin= async (req,res,next )=>{
   
   try{
     const cookie = req.cookies.authenticate;
@@ -35,7 +35,7 @@ export const authAdmin= async (req,res,next)=>{
     }
     const value = jwt.verify(cookie,process.env.JWT_SECRET); 
     if(!value.username){
-      return res.json({message:"Not admin...redirecting"})
+      return res.json({message:"Not admin 2...redirecting"})
     }
   const admin = await Admin.findByName(value.username); 
   if(!admin){

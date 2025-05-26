@@ -1,3 +1,4 @@
+import { Admin } from "../models/admin.js";
 import { Record } from "../models/record.js";
 import { User } from "../models/staff.js";
 
@@ -5,7 +6,8 @@ export const displayRecord=async(req,res)=>{
 
 try {
 const record= await Record.findByOfficeName( req.admin.id);
-return res.status(200).json({ record });
+const admin = await Admin.adminInfo(req.admin.id);  
+return res.status(200).json({ record ,admin});
 
 } catch (error) {
  res.status(500).json({ message: error.message });
