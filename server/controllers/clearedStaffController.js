@@ -30,8 +30,8 @@ export const insertCleared = async (req,res)=>{
            await clearedStaff.createCleared(
             fname, sname,lname,position,birth_date,employment_date,employment_type,salary,educational_level,education_field,descipline,pension_number,nonused_breaks,public_transport,last_time_salary  
            ) ; 
+      await User.deleteUser(req.body.id);
 
-           await User.deleteUser()
        res.json({message:"data is registered successfully"});
     } catch(err){
         res.json({message:"error displaying the information about cleared staff"})

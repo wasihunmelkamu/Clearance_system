@@ -1,7 +1,7 @@
 import express from 'express';
 import { login, dashboard, registerAdmin} from '../controllers/adminController.js';
 import { registerAdminMiddleware, registerUserMiddleware } from '../middlewares/validation.js';
-import { allStaff, registerUser, StaffDetail } from '../controllers/staffController.js';
+import { allStaff, deleteUser, editUser, registerUser, StaffDetail } from '../controllers/staffController.js';
 import { department } from '../controllers/dashboardController.js';
 import upload from '../middlewares/upload.js';
 
@@ -13,7 +13,8 @@ router.get('/dashboard', dashboard);
 router.get('/department',department);
 router.get('/allstaffs',allStaff);
 router.get('/allstaffs/:id',StaffDetail);
-
+router.delete('/allstaffs/:id', deleteUser);
+router.put('/allstaffs/:id',upload.single('photo'), editUser);
 
 
 export default router;
