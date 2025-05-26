@@ -23,7 +23,6 @@ export const displayStaff=async(req,res)=>
             dsc: singleRecord,
         });
     };
-        console.log("test 6")
            if(!status) return res.status(200).json({message:"No status found for you yet.."})
         res.json({status:generatedStatus});
       

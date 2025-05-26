@@ -24,8 +24,7 @@ dotenv.config();
 app.use(express.json());
 app.use(cookieParser());
 app.use(express.urlencoded({extended:true}));
-app.use(cors({credentials:true}
-));
+app.use(cors({credentials:true}));
 app.use(
   helmet({
     contentSecurityPolicy: false,
