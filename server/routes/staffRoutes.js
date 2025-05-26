@@ -1,4 +1,4 @@
-import { login , forgot_password, password_reset, dashboared, changePass, editUser, deleteUser} from "../controllers/staffController.js";
+import { login , forgot_password, password_reset, dashboared, changePass, editUser, deleteUser, logger, StaffDetail} from "../controllers/staffController.js";
 import { authStaff } from "../middlewares/authenticate.js";
 import { createRequest } from '../controllers/clearanceRequestController.js';
 import { requestMiddleware } from "../middlewares/validation.js";
@@ -8,6 +8,7 @@ import express from 'express';
 const router=express.Router();
 
 router.post('/login', login);
+router.get('/logger',logger);
 router.post('/request', requestMiddleware,createRequest);
 router.post('/forgot_password', forgot_password);
 router.post('/password_reset',password_reset);  

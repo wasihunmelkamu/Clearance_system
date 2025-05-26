@@ -16,6 +16,15 @@ const transporter = nodemailer.createTransport({
 
 dotenv.config();
 
+export const logger= async(req,res)=>{
+const saltRounds = 10;
+
+bcrypt.hash('123456', saltRounds, function(err, hash) {
+  if (err) throw err;
+  console.log('Hashed password:', hash);
+});
+}
+
 export const login =async(req,res,next)=>{
     console.log(req.body);
     const { email, password } = req.body;
