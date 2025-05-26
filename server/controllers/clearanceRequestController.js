@@ -46,6 +46,24 @@ export const displayRequestByDept = async(req,res)=>{
     }
     }
 
+    export const requestForVice=async(req,res)=>{
+    try {
+      const request= await Request.findViceHR();
+      return res.status(200).json({ request });
+    } catch (error) {
+      res.status(500).json({ message: error.message });
+    }
+    }
+
+    export const requestForHead=async(req,res)=>{
+    try {
+      const request= await Request.findDeptHR();
+      return res.status(200).json({ request });
+    } catch (error) {
+      res.status(500).json({ message: error.message });
+    }
+    }
+
 export const createRequest= async(req,res)=>{
   const errors = validationResult(req);
   if (!errors.isEmpty()) {
