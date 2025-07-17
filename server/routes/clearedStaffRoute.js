@@ -7,6 +7,6 @@ const router = express.Router();
 router.post('/create',clearedUserMiddleware,insertCleared);
 router.get('/get',displayCleared);
 router.get('/get/:id',InfoCleared);
-router.put('/edit/:id',updateCleared);
+router.put('/edit/:id',updateCleared);``
 
 export default router;

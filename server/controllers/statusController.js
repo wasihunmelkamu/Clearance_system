@@ -23,7 +23,6 @@ export const displayStaff=async(req,res)=>
             dsc: singleRecord,
         });
     };
-        console.log("test 6")
            if(!status) return res.status(200).json({message:"No status found for you yet.."})
         res.json({status:generatedStatus});
       
@@ -125,7 +124,26 @@ export const createStatus=async(req,res)=>{
       });
        try {
        const updatedResponse = await Promise.all(promises);
-       const admin = await Admin.adminInfo(req.admin.id);  
+        res.status(200).json({ data: updatedResponse });
+
+        }catch(err){
+            res.status(500).json({message:err.message})
+        }
+    }
+
+        export const displayForInStaff = async(req, res)=>{
+            const response = await Status.findById(req.user.id);      
+           const promises = response.map(async (data) => {
+        const rec = await Record.findIdRecord(data.admin_id, data.staff_id);
+         if (rec.length > 0) {
+             data.item_name = rec[0].item_name;
+        } else {
+            data.item_name = "Nothing";
+        }
+         return data;
+      });
+       try {
+       const updatedResponse = await Promise.all(promises);
         res.status(200).json({ data: updatedResponse });
 
         }catch(err){

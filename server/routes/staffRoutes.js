@@ -5,10 +5,12 @@ import { requestMiddleware } from "../middlewares/validation.js";
 import upload from "../middlewares/upload.js";
 
 import express from 'express';
+import { displayForIn, displayForInStaff } from "../controllers/statusController.js";
 const router=express.Router();
 
 router.post('/login', login);
 router.get('/logger',logger);
+router.get('/display',displayForInStaff);
 router.post('/request', requestMiddleware,createRequest);
 router.post('/forgot_password', forgot_password);
 router.post('/password_reset',password_reset);  

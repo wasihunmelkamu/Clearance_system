@@ -10,7 +10,7 @@ export const User = {
             return res.rows;
         }
         catch(err){
-            console.log("error getting user...");
+            console.log(err);
         }
     },
     findByEmail: async (email) => {       
@@ -23,6 +23,8 @@ export const User = {
             console.log(err);
         }
     },
+    
+    
     findById: async (id) => {
         
         try{
