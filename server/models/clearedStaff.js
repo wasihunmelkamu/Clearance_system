@@ -2,15 +2,13 @@ import { pool } from "../utils/db.js";
 
 export const clearedStaff = {
     findAllCleared:async ()=>{
-        const res = await pool.query(`select * from cleared_staff`);
+        const res = await pool.query(`select fname, sname, lname, position from cleared_staff limit 10`);
         return res.rows; 
     },
 
-
-
     getInfocleared:async(id)=>{
         try{
-            const res = await pool.query(`select * from cleared_staff where id=$1`,[id]);
+            const res = await pool.query(`select fname, lname, sname, phone, email, staff_id from cleared_staff where id=$1`,[id]);
             return res.rows[0]; 
         } catch(err){
             console.log(err)

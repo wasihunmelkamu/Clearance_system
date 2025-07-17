@@ -44,8 +44,8 @@ export const login =async(req,res,next)=>{
         res.cookie('authenticate', token, {
             maxAge: 900000000, 
             httpOnly: true, 
-            secure: false, 
-            sameSite: 'Lax'
+            secure: true, 
+            sameSite: 'None'
         });
         const logged = await User.logged(user.id);
         if(!logged){

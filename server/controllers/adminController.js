@@ -18,13 +18,13 @@ export const login =async(req,res,next)=>{
             return res.status(401).json({message:"Wrong Password"});
         }
         
-        const token = jwt.sign({ id: admin.id, username:admin.username }, process.env.JWT_SECRET, { expiresIn: '1h' });
+        const token = jwt.sign({ id: admin.id, username:admin.username }, process.env.JWT_SECRET, { expiresIn: '6h' });
         
         res.cookie('authenticate', token, {
             maxAge: 900000000, 
             httpOnly: true, 
-            secure: false, 
-            sameSite: 'Lax'
+            secure: true, 
+            sameSite: 'None'
         });
         switch(admin.role){
             case 'HR':

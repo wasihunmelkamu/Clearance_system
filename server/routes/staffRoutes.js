@@ -14,7 +14,7 @@ router.post('/forgot_password', forgot_password);
 router.post('/password_reset',password_reset);  
 router.get('/dashboard',authStaff,dashboared);
 router.post('/changepassword',changePass);
-router.delete('/delete/:id', deleteUser);
+router.delete('/delete/:id',upload.single('photo'), deleteUser);
 router.put('/update/:id',upload.single('photo'), editUser);
 router.get('/detail/:id',StaffDetail);
 
