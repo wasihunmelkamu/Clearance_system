@@ -24,7 +24,10 @@ dotenv.config();
 app.use(express.json());
 app.use(cookieParser());
 app.use(express.urlencoded({extended:true}));
-app.use(cors({credentials:true}));
+app.use(cors({
+   origin: "https://staff-clearance-system.onrender.com",
+  credentials:true
+}));
 app.use(
   helmet({
     contentSecurityPolicy: false,
