@@ -24,8 +24,9 @@ dotenv.config();
 app.use(express.json());
 app.use(cookieParser());
 app.use(express.urlencoded({extended:true}));
+
 app.use(cors({
-   origin: "https://staff-clearance-system.onrender.com",
+   origin: "https://clearnce-system.vercel.app/",
   credentials:true
 }));
 app.use(
