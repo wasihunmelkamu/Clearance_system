@@ -26,7 +26,7 @@ app.use(cookieParser());
 app.use(express.urlencoded({extended:true}));
 
 app.use(cors({
-   origin: "https://clearnce-system.vercel.app/",
+   origin:"https://staff-clearance-system.onrender.com",
   credentials:true
 }));
 app.use(
